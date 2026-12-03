@@ -7,7 +7,7 @@
 - **Adds one action** that lists the map's rooms and the dock position, which [Sextant](https://github.com/davidcoulson/sextant) uses to line the vacuum's map up with your floor plan.
 - **Drop-in and reversible:** it keeps your existing Roborock setup, devices and entities. Remove it in HACS and the built-in integration takes over again.
 
-Home Assistant's built-in `roborock` integration at **2026.10.0b0**, with one
+Home Assistant's built-in `roborock` integration at **2026.12.0**, with one
 change. Installed as a custom component it takes the place of the built-in
 one and keeps the same config entry, devices and entities.
 
@@ -42,8 +42,8 @@ The fix touches three files from core: `coordinator.py`, `image.py`,
 `services.yaml`, `strings.json` and the English translation.
 `override.patch` is the exact difference from Home Assistant's files, and
 `core-tests.patch` adds the two tests for the fix to Home Assistant's own
-`tests/components/roborock/test_image.py`. With both applied to 2026.10.0b0,
-Home Assistant's Roborock test suite passes: 286 tests, against 284 unpatched.
+`tests/components/roborock/test_image.py`. With both applied to 2026.12.0,
+Home Assistant's Roborock test suite passed on 2026.10.0 (286 tests, against 284 unpatched); the 2026.12.0 rebuild has not been run against it yet.
 
 ## Install
 
@@ -58,7 +58,7 @@ over again.
 ## Upgrading Home Assistant
 
 Each release is built on one Home Assistant version and pins the same
-`python-roborock` as that version (2026.10: 7.12.0; the 2026.9.3.x releases:
+`python-roborock` as that version (2026.12: 7.26.1; the 2026.10 releases: 7.12.0; the 2026.9.3.x releases:
 7.4.2). Running a release on a different Home Assistant makes it install the
 other library version and run that version's code. After a Home Assistant
 upgrade, update this component to the matching release, or remove it if the

@@ -24,6 +24,7 @@
             "status": {
                 "state": {
                     "charging": "\u0110ang s\u1ea1c",
+                    "error": "L\u1ed7i",
                     "idle": "Nh\u00e0n r\u1ed7i",
                     "paused": "\u0110\u00e3 t\u1ea1m d\u1eebng"
                 }
@@ -39,6 +40,7 @@
                 "state_attributes": {
                     "fan_speed": {
                         "state": {
+                            "auto": "T\u01b0\u0323 \u0111\u00f4\u0323ng",
                             "medium": "V\u1eeba",
                             "off": "T\u1eaft"
                         }

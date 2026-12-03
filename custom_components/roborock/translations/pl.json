@@ -43,6 +43,7 @@
         "select": {
             "cleaning_mode": {
                 "state": {
+                    "vac_and_mop": "Odkurzanie i mycie",
                     "vacuum": "Odkurzanie"
                 }
             },
@@ -187,14 +188,30 @@
                 "state": {
                     "battery_error": "B\u0142\u0105d baterii",
                     "charging_error": "B\u0142\u0105d \u0142adowania",
+                    "clear_water_box_exception": "Zbiornik na czyst\u0105 wod\u0119 jest pusty",
+                    "clear_water_box_hoare": "Sprawd\u017a zbiornik na czyst\u0105 wod\u0119",
+                    "collect_dust_error_4": "B\u0142\u0105d napi\u0119cia stacji dokuj\u0105cej",
+                    "compass_error": "Wykryto silne pole magnetyczne",
+                    "dirty_water_box_hoare": "Sprawd\u017a zbiornik na brudn\u0105 wod\u0119",
+                    "dock": "Stacja dokuj\u0105ca nie jest pod\u0142\u0105czona do zasilania",
+                    "dock_locator_error": "B\u0142\u0105d lokalizatora stacji dokuj\u0105cej",
                     "fan_error": "B\u0142\u0105d wentylatora",
                     "filter_blocked": "Filtr zablokowany",
                     "internal_error": "B\u0142\u0105d wewn\u0119trzny",
+                    "invisible_wall_detected": "Wykryto wirualn\u0105 \u015bcian\u0119",
+                    "lidar_blocked": "Lidar zablokowany",
+                    "light_touch": "B\u0142\u0105d czujnika detekcji \u015bciany",
+                    "low_battery": "S\u0142aba bateria",
                     "main_brush_jammed": "G\u0142\u00f3wna szczotka zaci\u0119ta",
                     "none": "brak",
+                    "return_to_dock_fail": "Nieudany powr\u00f3t do stacji dokuj\u0105cej",
                     "robot_on_carpet": "Robot na dywanie",
                     "robot_tilted": "Robot przechylony",
-                    "robot_trapped": "Robot uwi\u0119ziony"
+                    "robot_trapped": "Robot uwi\u0119ziony",
+                    "side_brush_error": "B\u0142\u0105d szczotki bocznej",
+                    "side_brush_jammed": "Zablokowana szczotka boczna",
+                    "visual_sensor": "B\u0142\u0105d kamery",
+                    "wall_sensor_dirty": "Czujnik detekcji \u015bciany zabrudzony"
                 }
             },
             "zeo_error": {
@@ -232,6 +249,11 @@
     "exceptions": {
         "invalid_credentials": {
             "message": "Nieprawid\u0142owe dane uwierzytelniaj\u0105ce."
+        }
+    },
+    "issues": {
+        "cloud_api_used": {
+            "description": "Integracja Roborock nie mo\u017ce po\u0142\u0105czy\u0107 si\u0119 bezpo\u015brednio z {device_name} i prze\u0142\u0105cza si\u0119 na API w chmurze. Nie jest to zalecane, poniewa\u017c mo\u017ce to prowadzi\u0107 do ograniczenia przepustowo\u015bci. Udost\u0119pnij sw\u00f3j odkurzacz w sieci lokalnej za pomoc\u0105 instancji Home Assistant."
         }
     },
     "options": {

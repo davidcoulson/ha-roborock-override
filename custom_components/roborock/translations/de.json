@@ -76,7 +76,7 @@
                 "name": "Mopp angebracht"
             },
             "mop_drying_status": {
-                "name": "Mopp-Trocknung"
+                "name": "Mopptrocknung"
             },
             "softener_empty": {
                 "name": "Weichsp\u00fcler",
@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "Seitenb\u00fcrsten-Verbrauchsmaterial zur\u00fccksetzen"
             },
+            "resolve_dock_error": {
+                "name": "Ladestation-Fehler beheben"
+            },
             "shutdown": {
                 "name": "Ausschalten"
             },
@@ -135,6 +138,12 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Reinigungszyklen",
+                "state": {
+                    "one": "1\u00d7"
+                }
+            },
             "cleaning_mode": {
                 "name": "Reinigungsmodus",
                 "state": {
@@ -435,10 +444,10 @@
                 "name": "Genutzte Hauptb\u00fcrstenzeit"
             },
             "main_brush_time_left": {
-                "name": "Verbleibende Zeit der Hauptb\u00fcrste"
+                "name": "Restzeit f\u00fcr Hauptb\u00fcrste"
             },
             "mop_drying_remaining_time": {
-                "name": "Verbleibende Zeit zum Trocknen des Mopps"
+                "name": "Restzeit f\u00fcr Mopptrocknung"
             },
             "mop_life_time_left": {
                 "name": "Verbleibende Lebensdauer des Mopps"
@@ -449,7 +458,7 @@
                     "charging": "Wird geladen",
                     "docking": "Andocken",
                     "mop_airdrying": "Lufttrocknung des Mopps",
-                    "mop_cleaning": "Mopp-Reinigung",
+                    "mop_cleaning": "Moppreinigung",
                     "moping": "Wischen",
                     "paused": "Pausiert",
                     "sleeping": "Ruhezustand",
@@ -471,7 +480,7 @@
                 "name": "Genutzte Seitenb\u00fcrstenzeit"
             },
             "side_brush_time_left": {
-                "name": "Verbleibende Zeit der Seitenb\u00fcrste"
+                "name": "Restzeit f\u00fcr Seitenb\u00fcrste"
             },
             "status": {
                 "name": "Status",
@@ -658,7 +667,7 @@
                 "name": "Staubentleerung"
             },
             "mop_drying": {
-                "name": "Mopp-Trocknung"
+                "name": "Mopptrocknung"
             },
             "mop_washing": {
                 "name": "Moppw\u00e4sche"
@@ -743,11 +752,17 @@
         "map_failure": {
             "message": "Beim Erstellen der Karte ist ein Fehler aufgetreten"
         },
+        "map_not_found": {
+            "message": "Karte nicht gefunden"
+        },
         "mqtt_unauthorized": {
             "message": "Die Roborock-MQTT-Server haben die Verbindung aufgrund von Ratenbegrenzungen oder ung\u00fcltigen Anmeldedaten abgelehnt. Du kannst entweder versuchen, dich erneut zu authentifizieren, oder warten und die Integration neu laden."
         },
         "no_coordinators": {
             "message": "Keines der Ger\u00e4te konnte erfolgreich eingerichtet werden"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "Es gibt keinen Ladestation-Fehler, der behoben werden muss"
         },
         "no_user_agreement": {
             "message": "Du hast keine g\u00fcltige Benutzervereinbarung. \u00d6ffne deine Roborock-App und akzeptiere die Vereinbarung."
@@ -777,12 +792,12 @@
             "title": "Cloud-API in Verwendung"
         },
         "deprecated_mop_drying": {
-            "description": "Der Bin\u00e4rsensor `{entity_id}` ({entity_name}) ist veraltet und wurde durch den Schalter **Mopp-Trocknung** ersetzt, der denselben Zustand meldet und zudem den Trocknungsvorgang starten und stoppen kann.\n\nPasse alle Dashboards, Templates, Automationen oder Skripte an, damit sie die neue Schalter-Entit\u00e4t verwenden, und deaktiviere anschlie\u00dfend `{entity_id}`, damit dieser entfernt wird.",
-            "title": "Der Roborock-Bin\u00e4rsensor zur Mopp-Trocknung ist veraltet"
+            "description": "Der Bin\u00e4rsensor `{entity_id}` ({entity_name}) ist veraltet und wurde durch den Schalter **Mopptrocknung** ersetzt, der denselben Zustand meldet und zudem den Trocknungsvorgang starten und stoppen kann.\n\nPasse alle Dashboards, Templates, Automationen oder Skripte an, damit sie die neue Schalter-Entit\u00e4t verwenden, und deaktiviere anschlie\u00dfend `{entity_id}`, damit dieser entfernt wird.",
+            "title": "Der Roborock-Bin\u00e4rsensor zur Mopptrocknung ist veraltet"
         },
         "deprecated_mop_drying_scripts": {
-            "description": "Der Bin\u00e4rsensor `{entity_id}` ({entity_name}) ist veraltet und wurde durch den Schalter **Mopp-Trocknung** ersetzt, der denselben Zustand meldet und zudem den Trocknungsvorgang starten und stoppen kann.\n\nEr wird weiterhin in den folgenden Automationen oder Skripten verwendet:\n{items}\n\nAktualisiere diese, um die neue Schalter-Entit\u00e4t zu verwenden, und deaktiviere anschlie\u00dfend `{entity_id}`, damit er entfernt wird.",
-            "title": "Der Roborock-Bin\u00e4rsensor zur Mopp-Trocknung ist veraltet"
+            "description": "Der Bin\u00e4rsensor `{entity_id}` ({entity_name}) ist veraltet und wurde durch den Schalter **Mopptrocknung** ersetzt, der denselben Zustand meldet und zudem den Trocknungsvorgang starten und stoppen kann.\n\nEr wird weiterhin in den folgenden Automationen oder Skripten verwendet:\n{items}\n\nAktualisiere diese, um die neue Schalter-Entit\u00e4t zu verwenden, und deaktiviere anschlie\u00dfend `{entity_id}`, damit er entfernt wird.",
+            "title": "Der Roborock-Bin\u00e4rsensor zur Mopptrocknung ist veraltet"
         }
     },
     "options": {

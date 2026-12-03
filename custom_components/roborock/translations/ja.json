@@ -117,11 +117,19 @@
             "reset_side_brush_consumable": {
                 "name": "\u30b5\u30a4\u30c9\u30d6\u30e9\u30b7\u6d88\u8017\u90e8\u54c1\u306e\u30ea\u30bb\u30c3\u30c8"
             },
+            "resolve_dock_error": {
+                "name": "\u30c9\u30c3\u30af\u30a8\u30e9\u30fc\u3092\u89e3\u6c7a\u3059\u308b"
+            },
             "shutdown": {
                 "name": "\u30b7\u30e3\u30c3\u30c8\u30c0\u30a6\u30f3"
             },
             "start": {
                 "name": "\u958b\u59cb"
+            }
+        },
+        "image": {
+            "map": {
+                "name": "\u30de\u30c3\u30d7"
             }
         },
         "number": {
@@ -130,10 +138,15 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "\u30af\u30ea\u30fc\u30cb\u30f3\u30b0\u30b5\u30a4\u30af\u30eb"
+            },
             "cleaning_mode": {
                 "name": "\u30af\u30ea\u30fc\u30cb\u30f3\u30b0\u30e2\u30fc\u30c9",
                 "state": {
+                    "custom": "\u30ab\u30b9\u30bf\u30e0",
                     "mop": "\u30e2\u30c3\u30d7\u306e\u307f",
+                    "smart_mode": "\u30b9\u30de\u30fc\u30c8",
                     "vac_and_mop": "\u6383\u9664\u6a5f\u3068\u30e2\u30c3\u30d7",
                     "vacuum": "\u6383\u9664\u6a5f\u306e\u307f"
                 }
@@ -182,6 +195,7 @@
                     "pre_wash": "\u4e88\u6d17\u3044",
                     "rinse_spin": "\u3059\u3059\u304e&\u8131\u6c34",
                     "spin": "\u8131\u6c34",
+                    "treatment": "\u30c8\u30ea\u30fc\u30c8\u30e1\u30f3\u30c8",
                     "wash": "\u6d17\u3044",
                     "wash_and_dry": "\u6d17\u6d44\u3068\u4e7e\u71e5"
                 }
@@ -213,7 +227,7 @@
                     "custom": "\u30ab\u30b9\u30bf\u30e0",
                     "deep": "\u6c34\u62ed\u304d\u5f37\u529b\u30e2\u30fc\u30c9",
                     "deep_plus": "\u6c34\u62ed\u304d\u8d85\u5f37\u529b\u30e2\u30fc\u30c9",
-                    "fast": "\u901f\u3044",
+                    "fast": "\u9ad8\u901f",
                     "smart_mode": "\u30b9\u30de\u30fc\u30c8\u30d7\u30e9\u30f3",
                     "standard": "\u6a19\u6e96"
                 }
@@ -225,36 +239,57 @@
                     "anti_allergen": "\u6297\u30a2\u30ec\u30eb\u30b2\u30f3",
                     "anti_mites": "\u30c0\u30cb\u5bfe\u7b56",
                     "baby_care": "\u8d64\u3061\u3083\u3093\u30b1\u30a2",
+                    "bath_towel": "\u30d0\u30b9\u30bf\u30aa\u30eb",
                     "bedding": "\u5bdd\u5177",
                     "boiling_wash": "\u71b1\u6e6f\u6d17\u6d44",
                     "bra": "\u30d6\u30e9",
                     "cotton_linen": "\u30b3\u30c3\u30c8\u30f3\uff0f\u30ea\u30cd\u30f3",
                     "custom": "\u30ab\u30b9\u30bf\u30e0",
+                    "deep_self_clean": "\u5fb9\u5e95\u7684\u306a\u30bb\u30eb\u30d5\u30af\u30ea\u30fc\u30cb\u30f3\u30b0",
+                    "descaling": "\u30b9\u30b1\u30fc\u30eb\u9664\u53bb",
                     "down": "\u30c0\u30a6\u30f3",
                     "down_clean": "\u30c0\u30a6\u30f3\u30af\u30ea\u30fc\u30f3",
                     "exo_40_60": "Exo 40/60",
+                    "flax": "\u4e9c\u9ebb",
                     "gentle": "\u3084\u3055\u3057\u3044",
                     "intensive": "\u96c6\u4e2d",
+                    "jeans": "\u30b8\u30fc\u30f3\u30ba",
+                    "mixing": "\u6df7\u5408",
                     "new_clothes": "\u65b0\u3057\u3044\u670d",
                     "night": "\u591c",
+                    "outdoor_jackets": "\u30a2\u30a6\u30c8\u30c9\u30a2\u30b8\u30e3\u30b1\u30c3\u30c8",
+                    "outdoors": "\u30a2\u30a6\u30c8\u30c9\u30a2",
                     "panties": "\u30d1\u30f3\u30c6\u30a3\u30fc",
+                    "pet_care": "\u30da\u30c3\u30c8\u30b1\u30a2",
                     "quick": "\u30af\u30a4\u30c3\u30af",
+                    "quilt_drying": "\u30ad\u30eb\u30c8\u306e\u4e7e\u71e5",
+                    "rack_drying": "\u30e9\u30c3\u30af\u4e7e\u71e5",
                     "rinse_and_spin": "\u3059\u3059\u304e&\u8131\u6c34",
                     "sanitize": "\u6d88\u6bd2",
                     "season": "\u30b7\u30fc\u30ba\u30f3",
                     "shirts": "\u30b7\u30e3\u30c4",
                     "silk": "\u30b7\u30eb\u30af",
+                    "small_things": "\u5c0f\u7269",
+                    "small_things_drying": "\u5c0f\u7269\u4e7e\u71e5",
+                    "soaking": "\u3064\u3051\u304a\u304d",
                     "socks": "\u9774\u4e0b",
+                    "sport_shoes": "\u30b9\u30dd\u30fc\u30c4\u30b7\u30e5\u30fc\u30ba",
                     "sportswear": "\u30b9\u30dd\u30fc\u30c4\u30a6\u30a7\u30a2",
                     "stain_removal": "\u30b7\u30df\u629c\u304d",
                     "standard": "\u6a19\u6e96",
+                    "steam_care": "\u30b9\u30c1\u30fc\u30e0\u30b1\u30a2",
+                    "suit": "\u30b9\u30fc\u30c4",
+                    "summer_quilt": "\u590f\u306e\u30ad\u30eb\u30c8",
                     "synthetics": "\u5408\u6210\u7e4a\u7dad",
                     "t_shirts": "T\u30b7\u30e3\u30c4",
+                    "timed_drying": "\u6642\u9593\u6307\u5b9a\u4e7e\u71e5",
                     "towels": "\u30bf\u30aa\u30eb",
                     "twenty_c": "20\u00b0C",
                     "underwear": "\u4e0b\u7740",
                     "warming": "\u3042\u305f\u305f\u3081",
-                    "wool": "\u30a6\u30fc\u30eb"
+                    "wind_breaker": "\u30a6\u30a3\u30f3\u30c9\u30d6\u30ec\u30fc\u30ab\u30fc",
+                    "wool": "\u30a6\u30fc\u30eb",
+                    "yoga": "\u30e8\u30ac\u30a6\u30a7\u30a2"
                 }
             },
             "rinse_times": {
@@ -299,7 +334,8 @@
                     "60": "60\u00b0C",
                     "90": "90\u00b0C",
                     "auto": "\u81ea\u52d5",
-                    "cold": "\u4f4e\u6e29"
+                    "cold": "\u4f4e\u6e29",
+                    "null": "\u4e0d\u660e"
                 }
             },
             "water_flow": {
@@ -342,7 +378,7 @@
                     "dusting_mode": "\u30c0\u30b9\u30c6\u30a3\u30f3\u30b0\u30e2\u30fc\u30c9",
                     "fetch_failed": "\u53d6\u5f97\u306b\u5931\u6557\u3057\u307e\u3057\u305f",
                     "fetching": "\u30d5\u30a7\u30c3\u30c1",
-                    "mop_washing": "\u6d17\u6fef\u30e2\u30c3\u30d7",
+                    "mop_washing": "\u30e2\u30c3\u30d7\u6d17\u6d44",
                     "mop_washing_paused": "\u30e2\u30c3\u30d7\u6d17\u6d44\u3092\u4e00\u6642\u505c\u6b62",
                     "ready": "\u6e96\u5099\u5b8c\u4e86",
                     "reserving": "\u4e88\u7d04",
@@ -425,8 +461,10 @@
                     "sleeping": "\u30b9\u30ea\u30fc\u30d7",
                     "sweep_moping": "\u30e2\u30c3\u30d7\u304c\u3051",
                     "sweep_moping_2": "\u30e2\u30c3\u30d7\u304c\u3051",
+                    "unknown": "\u4e0d\u660e",
                     "updating": "\u66f4\u65b0\u4e2d",
-                    "waiting_for_orders": "\u6ce8\u6587\u5f85\u3061"
+                    "waiting_for_orders": "\u6ce8\u6587\u5f85\u3061",
+                    "working_sleep": "\u4f5c\u696d\u4e2d\uff08\u30b9\u30ea\u30fc\u30d7\uff09"
                 }
             },
             "sensor_life": {
@@ -586,26 +624,50 @@
                 "name": "\u72b6\u614b",
                 "state": {
                     "aftercare": "\u30a2\u30d5\u30bf\u30fc\u30b1\u30a2",
+                    "cloth_ready": "\u670d\u306e\u6e96\u5099\u306f\u3067\u304d\u305f",
                     "cooling": "\u51b7\u5374",
+                    "descaling": "\u30b9\u30b1\u30fc\u30eb\u9664\u53bb",
                     "done": "\u5b8c\u4e86",
                     "drying": "\u30c9\u30e9\u30a4",
+                    "in_care": "\u30b1\u30a2\u4e2d",
+                    "null": "\u4e0d\u660e",
+                    "pre_heat_complete": "\u4e88\u71b1\u5b8c\u4e86",
+                    "pre_heating": "\u4e88\u71b1\u4e2d",
                     "rinsing": "\u3059\u3059\u304e",
                     "soaking": "\u3064\u3051\u304a\u304d",
                     "spinning": "\u7d21\u7e3e",
                     "standby": "\u30b9\u30bf\u30f3\u30d0\u30a4",
+                    "steam_caring": "\u30b9\u30c1\u30fc\u30e0\u30b1\u30a2",
                     "under_delay_start": "\u9045\u5ef6\u30b9\u30bf\u30fc\u30c8",
+                    "updating": "\u66f4\u65b0\u4e2d",
                     "waiting_for_aftercare": "\u30a2\u30d5\u30bf\u30fc\u30b1\u30a2\u3092\u5f85\u3063\u3066\u3044\u307e\u3059",
+                    "waiting_for_drying": "\u4e7e\u71e5\u5f85\u3061",
                     "washing": "\u6d17\u6d44",
                     "weighing": "\u8a08\u91cf"
                 }
             }
         },
         "switch": {
+            "button_light": {
+                "name": "\u30a4\u30f3\u30b8\u30b1\u30fc\u30bf\u30fc\u30e9\u30f3\u30d7"
+            },
             "child_lock": {
                 "name": "\u30c1\u30e3\u30a4\u30eb\u30c9\u30ed\u30c3\u30af"
             },
             "dnd_switch": {
                 "name": "\u304a\u3084\u3059\u307f\u30e2\u30fc\u30c9"
+            },
+            "dust_collection": {
+                "name": "\u96c6\u5875"
+            },
+            "dust_emptying": {
+                "name": "\u307b\u3053\u308a\u306e\u6392\u51fa"
+            },
+            "mop_drying": {
+                "name": "\u30e2\u30c3\u30d7\u4e7e\u71e5"
+            },
+            "mop_washing": {
+                "name": "\u30e2\u30c3\u30d7\u306e\u6d17\u6d44"
             },
             "off_peak_switch": {
                 "name": "\u30aa\u30d5\u30d4\u30fc\u30af\u5145\u96fb"
@@ -675,17 +737,29 @@
         "invalid_fan_speed": {
             "message": "\u7121\u52b9\u306a\u30d5\u30a1\u30f3\u901f\u5ea6: {fan_speed}"
         },
+        "invalid_q10_coordinate": {
+            "message": "\u5ea7\u6a19 ({x} \u3001{y}) \u306f\u3001\u3053\u306e\u771f\u7a7a\u72b6\u614b\u3067\u306f\u7121\u52b9\u3067\u3059\u3002"
+        },
+        "invalid_q10_zone": {
+            "message": "\u3053\u306e\u771f\u7a7a\u74b0\u5883\u3067\u306f\u3001\u30be\u30fc\u30f3\u5ea7\u6a19\u306f\u7121\u52b9\u3067\u3059"
+        },
         "invalid_user_agreement": {
             "message": "\u30e6\u30fc\u30b6\u30fc\u5951\u7d04\u306b\u518d\u5ea6\u540c\u610f\u3059\u308b\u5fc5\u8981\u304c\u3042\u308a\u307e\u3059\u3002Roborock \u30a2\u30d7\u30ea\u3092\u958b\u3044\u3066\u3001\u5229\u7528\u898f\u7d04\u306b\u540c\u610f\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
         },
         "map_failure": {
             "message": "\u30de\u30c3\u30d7\u306e\u4f5c\u6210\u4e2d\u306b\u554f\u984c\u304c\u767a\u751f\u3057\u307e\u3057\u305f"
         },
+        "map_not_found": {
+            "message": "\u5730\u56f3\u304c\u898b\u3064\u304b\u308a\u307e\u305b\u3093"
+        },
         "mqtt_unauthorized": {
             "message": "Roborock MQTT\u30b5\u30fc\u30d0\u30fc\u306f\u3001\u30ec\u30fc\u30c8\u5236\u9650\u307e\u305f\u306f\u7121\u52b9\u306a\u8a8d\u8a3c\u60c5\u5831\u306e\u305f\u3081\u63a5\u7d9a\u3092\u62d2\u5426\u3057\u307e\u3057\u305f\u3002\u518d\u8a8d\u8a3c\u3092\u8a66\u307f\u308b\u304b\u3001\u3057\u3070\u3089\u304f\u5f85\u3063\u3066\u304b\u3089\u7d71\u5408\u3092\u518d\u8aad\u307f\u8fbc\u307f\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
         },
         "no_coordinators": {
             "message": "\u6b63\u5e38\u306b\u30bb\u30c3\u30c8\u30a2\u30c3\u30d7\u3067\u304d\u305f\u30c7\u30d0\u30a4\u30b9\u306f\u3042\u308a\u307e\u305b\u3093"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "\u89e3\u6c7a\u3059\u3079\u304d\u30c9\u30c3\u30af\u30a8\u30e9\u30fc\u306f\u3042\u308a\u307e\u305b\u3093"
         },
         "no_user_agreement": {
             "message": "\u6709\u52b9\u306a\u30e6\u30fc\u30b6\u30fc\u5951\u7d04\u304c\u3042\u308a\u307e\u305b\u3093\u3002Roborock \u30a2\u30d7\u30ea\u3092\u958b\u3044\u3066\u5229\u7528\u898f\u7d04\u306b\u540c\u610f\u3057\u3066\u304f\u3060\u3055\u3044\u3002"
@@ -713,6 +787,14 @@
         "cloud_api_used": {
             "description": "Roborock\u7d71\u5408\u306f\u76f4\u63a5\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093 {device_name} \u30af\u30e9\u30a6\u30c9API\u306b\u30d5\u30a9\u30fc\u30eb\u30d0\u30c3\u30af\u3057\u307e\u3059\u3002\u3053\u308c\u306f\u30ec\u30fc\u30c8\u5236\u9650\u306b\u3064\u306a\u304c\u308b\u53ef\u80fd\u6027\u304c\u3042\u308b\u305f\u3081\u3001\u63a8\u5968\u3055\u308c\u307e\u305b\u3093\u3002Home Assistant\u30a4\u30f3\u30b9\u30bf\u30f3\u30b9\u304b\u3089\u30ed\u30fc\u30ab\u30eb\u30cd\u30c3\u30c8\u30ef\u30fc\u30af\u4e0a\u3067\u6383\u9664\u6a5f\u306b\u30a2\u30af\u30bb\u30b9\u3067\u304d\u308b\u3088\u3046\u306b\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
             "title": "\u4f7f\u7528\u3055\u308c\u308b\u30af\u30e9\u30a6\u30c9API"
+        },
+        "deprecated_mop_drying": {
+            "description": "`{entity_id}` ({entity_name}) \u30d0\u30a4\u30ca\u30ea\u30bb\u30f3\u30b5\u30fc\u306f\u975e\u63a8\u5968\u3068\u306a\u308a\u3001\u540c\u3058\u72b6\u614b\u3092\u5831\u544a\u3057\u3001\u3055\u3089\u306b\u4e7e\u71e5\u306e\u958b\u59cb\u30fb\u505c\u6b62\u3082\u53ef\u80fd\u306a **\u30e2\u30c3\u30d7\u4e7e\u71e5** \u30b9\u30a4\u30c3\u30c1\u306b\u7f6e\u304d\u63db\u3048\u3089\u308c\u307e\u3057\u305f\u3002\n\n\u30c0\u30c3\u30b7\u30e5\u30dc\u30fc\u30c9\u3001\u30c6\u30f3\u30d7\u30ec\u30fc\u30c8\u3001\u30aa\u30fc\u30c8\u30e1\u30fc\u30b7\u30e7\u30f3\u3001\u30b9\u30af\u30ea\u30d7\u30c8\u3092\u3059\u3079\u3066\u66f4\u65b0\u3057\u3066\u65b0\u3057\u3044\u30b9\u30a4\u30c3\u30c1\u30a8\u30f3\u30c6\u30a3\u30c6\u30a3\u3092\u4f7f\u7528\u3059\u308b\u3088\u3046\u306b\u8a2d\u5b9a\u3057\u3001\u305d\u306e\u5f8c `{entity_id}` \u3092\u7121\u52b9\u306b\u3057\u3066\u524a\u9664\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+            "title": "Roborock\u306e\u30e2\u30c3\u30d7\u4e7e\u71e5\u7528\u30d0\u30a4\u30ca\u30ea\u30bb\u30f3\u30b5\u30fc\u306f\u975e\u63a8\u5968\u3068\u306a\u308a\u307e\u3057\u305f"
+        },
+        "deprecated_mop_drying_scripts": {
+            "description": "`{entity_id}` ({entity_name}) \u30d0\u30a4\u30ca\u30ea\u30bb\u30f3\u30b5\u30fc\u306f\u975e\u63a8\u5968\u3068\u306a\u308a\u3001\u540c\u3058\u72b6\u614b\u3092\u5831\u544a\u3057\u3001\u3055\u3089\u306b\u4e7e\u71e5\u306e\u958b\u59cb\u30fb\u505c\u6b62\u3082\u884c\u3048\u308b **Mop drying** \u30b9\u30a4\u30c3\u30c1\u306b\u7f6e\u304d\u63db\u3048\u3089\u308c\u307e\u3057\u305f\u3002\n\n\u4ee5\u4e0b\u306e\u30aa\u30fc\u30c8\u30e1\u30fc\u30b7\u30e7\u30f3\u3084\u30b9\u30af\u30ea\u30d7\u30c8\u3067\u306f\u3001\u4f9d\u7136\u3068\u3057\u3066\u3053\u306e\u30bb\u30f3\u30b5\u30fc\u304c\u4f7f\u7528\u3055\u308c\u3066\u3044\u307e\u3059\uff1a\n{items}\n\n\u65b0\u3057\u3044\u30b9\u30a4\u30c3\u30c1\u30a8\u30f3\u30c6\u30a3\u30c6\u30a3\u3092\u4f7f\u7528\u3059\u308b\u3088\u3046\u306b\u66f4\u65b0\u3057\u3001\u305d\u306e\u5f8c `{entity_id}` \u3092\u7121\u52b9\u306b\u3057\u3066\u524a\u9664\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+            "title": "Roborock\u306e\u30e2\u30c3\u30d7\u4e7e\u71e5\u7528\u30d0\u30a4\u30ca\u30ea\u30bb\u30f3\u30b5\u30fc\u306f\u975e\u63a8\u5968\u3068\u306a\u308a\u307e\u3057\u305f"
         }
     },
     "options": {
@@ -800,6 +882,32 @@
                 }
             },
             "name": "\u30dd\u30b8\u30b7\u30e7\u30f3\u306b\u79fb\u52d5"
+        },
+        "set_vacuum_zoned_cleaning": {
+            "description": "\u6307\u5b9a\u3055\u308c\u305f\u30be\u30fc\u30f3\u306e\u30af\u30ea\u30fc\u30cb\u30f3\u30b0\u3092\u958b\u59cb\u3057\u307e\u3059\u3002",
+            "fields": {
+                "repeats": {
+                    "description": "\u30be\u30fc\u30f3\u306e\u30af\u30ea\u30fc\u30cb\u30f3\u30b0\u3092\u7e70\u308a\u8fd4\u3059\u56de\u6570\u3002\u300c0\u300d\u306f1\u56de\u306e\u307f\u306e\u30af\u30ea\u30fc\u30cb\u30f3\u30b0\u3092\u610f\u5473\u3057\u307e\u3059\u3002",
+                    "name": "\u7e70\u308a\u8fd4\u3057"
+                },
+                "x1": {
+                    "description": "\u30be\u30fc\u30f3\u306e\u6700\u521d\u306ex\u5ea7\u6a19\u3002",
+                    "name": "X1\u5ea7\u6a19"
+                },
+                "x2": {
+                    "description": "\u30be\u30fc\u30f3\u306e2\u756a\u76ee\u306ex\u5ea7\u6a19\u3002",
+                    "name": "X2\u5ea7\u6a19"
+                },
+                "y1": {
+                    "description": "\u30be\u30fc\u30f3\u306e\u6700\u521d\u306ey\u5ea7\u6a19\u3002",
+                    "name": "Y1\u5ea7\u6a19"
+                },
+                "y2": {
+                    "description": "\u30be\u30fc\u30f3\u306e2\u756a\u76ee\u306ey\u5ea7\u6a19\u3002",
+                    "name": "Y2\u5ea7\u6a19"
+                }
+            },
+            "name": "\u30af\u30ea\u30fc\u30f3\u30be\u30fc\u30f3"
         }
     }
 }

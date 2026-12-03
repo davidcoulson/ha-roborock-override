@@ -1,11 +1,10 @@
 {
   "domain": "roborock",
   "name": "Roborock",
-  "codeowners": [
-    "@Lash-L",
-    "@allenporter"
-  ],
+  "categories": ["appliances_cleaning.cleaning", "appliances_cleaning.laundry"],
+  "codeowners": ["@Lash-L", "@allenporter"],
   "config_flow": true,
+  "connectivity": ["cloud", "network"],
   "dhcp": [
     {
       "macaddress": "249E7D*"
@@ -20,14 +19,12 @@
   "documentation": "https://www.home-assistant.io/integrations/roborock",
   "integration_type": "hub",
   "iot_class": "local_polling",
-  "loggers": [
-    "roborock"
-  ],
+  "loggers": ["roborock"],
   "quality_scale": "silver",
   "requirements": [
-    "python-roborock==7.12.0",
+    "python-roborock==7.26.1",
     "vacuum-map-parser-roborock==0.1.5"
   ],
-  "version": "2026.10.0.4",
+  "version": "2026.12.0.1",
   "issue_tracker": "https://github.com/davidcoulson/core/tree/roborock-map-refresh-2026.9.3"
 }
