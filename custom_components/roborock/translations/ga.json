@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "Athshocraigh inchaite scuab taobh"
             },
+            "resolve_dock_error": {
+                "name": "R\u00e9itigh earr\u00e1id an duga"
+            },
             "start": {
                 "name": "Tosaigh"
             }
@@ -132,6 +135,13 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Timthriallta glantach\u00e1in",
+                "state": {
+                    "one": "1x",
+                    "two": ""
+                }
+            },
             "cleaning_mode": {
                 "name": "M\u00f3d glantach\u00e1in",
                 "state": {
@@ -732,11 +742,17 @@
         "map_failure": {
             "message": "Chuaigh rud \u00e9igin m\u00edcheart agus an l\u00e9arsc\u00e1il \u00e1 cruth\u00fa"
         },
+        "map_not_found": {
+            "message": "N\u00edor aims\u00edodh an l\u00e9arsc\u00e1il"
+        },
         "mqtt_unauthorized": {
             "message": "Dhi\u00faltaigh freastalaithe MQTT Roborock don nasc mar gheall ar theorainn r\u00e1ta n\u00f3 dinti\u00fair neamhbhail\u00ed. F\u00e9adfaidh t\u00fa iarracht a dh\u00e9anamh athfh\u00edordheimhni\u00fa n\u00f3 fanacht agus an comhth\u00e1th\u00fa a athl\u00f3d\u00e1il."
         },
         "no_coordinators": {
             "message": "N\u00edor \u00e9irigh le haon fheist\u00ed a chur ar bun go rath\u00fail"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "N\u00edl aon earr\u00e1id duga le r\u00e9iteach"
         },
         "no_user_agreement": {
             "message": "N\u00edl comhaont\u00fa \u00fas\u00e1ideora bail\u00ed agat. Oscail d'aip Roborock agus glac leis an gcomhaont\u00fa."

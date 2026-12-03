@@ -60,7 +60,7 @@
                 "name": "Sredstvo za \u010di\u0161\u0107enje"
             },
             "detergent_empty": {
-                "name": "Detergent",
+                "name": "Deterd\u017eent",
                 "state": {
                     "off": "Dostupno",
                     "on": "Prazno"
@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "Resetujte potro\u0161ni materijal bo\u010dne \u010detke"
             },
+            "resolve_dock_error": {
+                "name": "Re\u0161i gre\u0161ku sa bazom"
+            },
             "shutdown": {
                 "name": "Isklju\u010divanje"
             },
@@ -135,6 +138,12 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Ciklusi \u010di\u0161\u0107enja",
+                "state": {
+                    "one": "1 x"
+                }
+            },
             "cleaning_mode": {
                 "name": "Re\u017eim \u010di\u0161\u0107enja",
                 "state": {
@@ -153,7 +162,7 @@
                 }
             },
             "detergent_type": {
-                "name": "Tip detergenta",
+                "name": "Tip deterd\u017eenta",
                 "state": {
                     "empty": "Prazno",
                     "high": "Visok",
@@ -183,7 +192,7 @@
             "mode": {
                 "name": "Re\u017eim rada",
                 "state": {
-                    "drain": "Ispumpavanje",
+                    "drain": "Izbacivanje vode",
                     "dry": "Suvo",
                     "heavy": "Te\u0161ko",
                     "pre_wash": "Predpranje",
@@ -743,11 +752,17 @@
         "map_failure": {
             "message": "Do\u0161lo je do gre\u0161ke prilikom kreiranja mape"
         },
+        "map_not_found": {
+            "message": "Mapa nije prona\u0111ena"
+        },
         "mqtt_unauthorized": {
             "message": "Roborock MQTT serveri su odbili vezu zbog ograni\u010denja u\u010destalosti upita ili neispravnih pristupnih podataka. Mo\u017eete poku\u0161ati da se ponovo prijavite ili sa\u010dekajte, pa ponovo u\u010ditajte integraciju."
         },
         "no_coordinators": {
             "message": "Nijedan ure\u0111aj nije uspe\u0161no pode\u0161en"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "Nema gre\u0161ke sa bazom koju treba re\u0161iti"
         },
         "no_user_agreement": {
             "message": "Nemate va\u017ee\u0107i korisni\u010dki ugovor. Otvorite Roborock aplikaciju i prihvatite ugovor."

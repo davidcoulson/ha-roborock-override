@@ -1,34 +1,112 @@
 {
     "config": {
+        "abort": {
+            "already_configured_account": "A conta j\u00e1 est\u00e1 configurada",
+            "wrong_account": "Conta incorreta: autentique-se com a conta correta."
+        },
         "error": {
             "invalid_code": "O c\u00f3digo digitado est\u00e1 incorreto, verifique e tente novamente.",
             "invalid_email": "N\u00e3o h\u00e1 nenhuma conta associada ao e-mail inserido, tente novamente.",
             "invalid_email_format": "H\u00e1 um problema com a formata\u00e7\u00e3o do seu e-mail - por favor, tente novamente.",
-            "unknown": "Erro inesperado"
+            "invalid_email_or_region": "N\u00e3o h\u00e1 nenhuma conta associada ao e-mail que voc\u00ea inseriu ou n\u00e3o h\u00e1 nenhuma conta na regi\u00e3o selecionada.",
+            "invalid_url_format": "A URL deve come\u00e7ar com http:// ou https:// e incluir um host v\u00e1lido.",
+            "too_frequent_code_requests": "Voc\u00ea tentou solicitar muitos c\u00f3digos. Tente novamente mais tarde.",
+            "unknown": "Erro inesperado",
+            "unknown_roborock": "Houve uma exce\u00e7\u00e3o desconhecida de Roborock - por favor, verifique seus logs.",
+            "unknown_url": "Houve um problema ao determinar o URL correto para sua conta Roborock - por favor, verifique seus logs."
         },
         "step": {
             "code": {
                 "data": {
                     "code": "C\u00f3digo de verifica\u00e7\u00e3o"
                 },
+                "data_description": {
+                    "code": "O c\u00f3digo de verifica\u00e7\u00e3o enviado para o seu e-mail."
+                },
                 "description": "Digite o c\u00f3digo de verifica\u00e7\u00e3o enviado para o seu e-mail"
             },
+            "custom_url": {
+                "data": {
+                    "roborock_server_url": "URL do servidor Roborock"
+                },
+                "data_description": {
+                    "roborock_server_url": "A URL do servidor Roborock."
+                },
+                "description": "Insira a URL do servidor Roborock ao qual se conectar."
+            },
             "reauth_confirm": {
-                "description": "A integra\u00e7\u00e3o do Roborock precisa autenticar novamente sua conta",
+                "description": "A integra\u00e7\u00e3o Roborock precisa autenticar novamente sua conta",
                 "title": "Autentica\u00e7\u00e3o expirada para {name}"
             },
             "user": {
                 "data": {
+                    "region": "Regi\u00e3o do servidor Roborock",
                     "username": "E-mail"
+                },
+                "data_description": {
+                    "region": "A regi\u00e3o do servidor em que sua conta Roborock est\u00e1 registrada ao configurar o aplicativo. Auto \u00e9 recomendado, a menos que voc\u00ea esteja tendo problemas.",
+                    "username": "O endere\u00e7o de e-mail usado para entrar no aplicativo Roborock."
                 },
                 "description": "Digite seu endere\u00e7o de e-mail Roborock."
             }
         }
     },
     "entity": {
+        "binary_sensor": {
+            "clean_box_empty": {
+                "name": "Caixa de \u00e1gua limpa"
+            },
+            "clean_fluid_empty": {
+                "name": "Fluido de limpeza"
+            },
+            "detergent_empty": {
+                "name": "Detergente",
+                "state": {
+                    "off": "Dispon\u00edvel",
+                    "on": "Vazio"
+                }
+            },
+            "dirty_box_full": {
+                "name": "Caixa de \u00e1gua suja"
+            },
+            "in_cleaning": {
+                "name": "Limpando"
+            },
+            "mop_attached": {
+                "name": "Esfreg\u00e3o acoplado"
+            },
+            "mop_drying_status": {
+                "name": "Secagem do mop"
+            },
+            "softener_empty": {
+                "name": "Amaciante",
+                "state": {
+                    "off": "Dispon\u00edvel",
+                    "on": "Vazio"
+                }
+            },
+            "water_box_attached": {
+                "name": "Reservat\u00f3rio de \u00e1gua acoplado"
+            },
+            "water_shortage": {
+                "name": "Falta de \u00e1gua"
+            }
+        },
         "button": {
+            "empty_dustbin": {
+                "name": "Esvaziar a lixeira"
+            },
+            "pause": {
+                "name": "Pausar"
+            },
             "reset_air_filter_consumable": {
                 "name": "Resetar consum\u00edveis do filtro de ar"
+            },
+            "reset_dock_cleaning_brush_consumable": {
+                "name": "Redefinir consum\u00edvel da escova de limpeza"
+            },
+            "reset_dock_strainer_consumable": {
+                "name": "Redefinir consum\u00edvel do filtro"
             },
             "reset_main_brush_consumable": {
                 "name": "Redefinir o consum\u00edvel da escova principal"
@@ -38,6 +116,20 @@
             },
             "reset_side_brush_consumable": {
                 "name": "Redefinir o consum\u00edvel da escova lateral"
+            },
+            "resolve_dock_error": {
+                "name": "Resolver erro da base"
+            },
+            "shutdown": {
+                "name": "Desligar"
+            },
+            "start": {
+                "name": "Iniciar"
+            }
+        },
+        "image": {
+            "map": {
+                "name": "Mapa"
             }
         },
         "number": {
@@ -46,14 +138,88 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Ciclos de limpeza",
+                "state": {
+                    "one": "1x"
+                }
+            },
+            "cleaning_mode": {
+                "name": "Modo de limpeza",
+                "state": {
+                    "custom": "Personalizado",
+                    "mop": "Apenas esfregar",
+                    "smart_mode": "Inteligente",
+                    "vac_and_mop": "Aspirar e passar pano",
+                    "vacuum": "Apenas aspirar"
+                }
+            },
+            "cleaning_route": {
+                "name": "Rota de limpeza",
+                "state": {
+                    "balanced": "Equilibrado",
+                    "deep": "Profundo"
+                }
+            },
+            "detergent_type": {
+                "name": "Tipo de detergente",
+                "state": {
+                    "empty": "Vazio",
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio"
+                }
+            },
+            "drying_mode": {
+                "name": "Modo de secagem",
+                "state": {
+                    "iron": "Passar a ferro",
+                    "none": "Sem secagem",
+                    "quick": "R\u00e1pido",
+                    "store": "Armazenar",
+                    "time_dry": "Secagem por tempo"
+                }
+            },
+            "dust_collection_mode": {
+                "name": "Modo de esvaziamento",
+                "state": {
+                    "balanced": "Equilibrado",
+                    "light": "Leve",
+                    "max": "M\u00e1x.",
+                    "smart": "Inteligente"
+                }
+            },
+            "mode": {
+                "name": "Modo de opera\u00e7\u00e3o",
+                "state": {
+                    "drain": "Drenar",
+                    "dry": "Secar",
+                    "heavy": "Pesado",
+                    "pre_wash": "Pr\u00e9-lavagem",
+                    "rinse_spin": "Enxaguar e centrifugar",
+                    "spin": "Rodar",
+                    "treatment": "Tratamento",
+                    "wash": "Lavagem",
+                    "wash_and_dry": "Lavar e secar"
+                }
+            },
             "mop_intensity": {
                 "name": "Intensidade do mop",
                 "state": {
                     "custom": "Personalizado",
+                    "custom_water_flow": "Fluxo de \u00e1gua personalizado",
+                    "extreme": "Extremo",
+                    "high": "Alta",
                     "intense": "Intenso",
+                    "max": "M\u00e1x.",
                     "mild": "Leve",
+                    "min": "M\u00edn",
                     "moderate": "Moderado",
-                    "off": "Desligado"
+                    "off": "Desligado",
+                    "slight": "Leve",
+                    "smart_mode": "SmartPlan",
+                    "standard": "Padr\u00e3o",
+                    "vac_followed_by_mop": "Aspirar seguido de passar pano"
                 }
             },
             "mop_mode": {
@@ -63,31 +229,253 @@
                     "deep": "Profundo",
                     "deep_plus": "Profundo+",
                     "fast": "R\u00e1pido",
+                    "smart_mode": "SmartPlan",
                     "standard": "Padr\u00e3o"
+                }
+            },
+            "program": {
+                "name": "Programa de lavagem",
+                "state": {
+                    "air_refresh": "Renova\u00e7\u00e3o de ar",
+                    "anti_allergen": "Antial\u00e9rgico",
+                    "anti_mites": "Anti-\u00e1caros",
+                    "baby_care": "Cuidado do beb\u00ea",
+                    "bath_towel": "Toalha de banho",
+                    "bedding": "Roupa de cama",
+                    "boiling_wash": "Lavagem por fervura",
+                    "bra": "Suti\u00e3",
+                    "cotton_linen": "Algod\u00e3o/Linho",
+                    "custom": "Personalizado",
+                    "deep_self_clean": "Autolimpeza profunda",
+                    "descaling": "Descalcifica\u00e7\u00e3o",
+                    "down": "Para baixo",
+                    "down_clean": "Limpeza de plumas",
+                    "exo_40_60": "Exo 40/60",
+                    "flax": "Linho",
+                    "gentle": "Suave",
+                    "intensive": "Intensivo",
+                    "jeans": "Jeans",
+                    "mixing": "Misto",
+                    "new_clothes": "Roupas novas",
+                    "night": "Noite",
+                    "outdoor_jackets": "Jaquetas para uso externo",
+                    "outdoors": "Uso externo",
+                    "panties": "Calcinhas",
+                    "pet_care": "Cuidado de animais de estima\u00e7\u00e3o",
+                    "quick": "R\u00e1pido",
+                    "quilt_drying": "Secagem de edredom",
+                    "rack_drying": "Secagem em varal",
+                    "rinse_and_spin": "Enxaguar e centrifugar",
+                    "sanitize": "Higienizar",
+                    "season": "Esta\u00e7\u00e3o",
+                    "shirts": "Camisas",
+                    "silk": "Seda",
+                    "small_things": "Pe\u00e7as pequenas",
+                    "small_things_drying": "Secagem de pe\u00e7as pequenas",
+                    "soaking": "De molho",
+                    "socks": "Meias",
+                    "sport_shoes": "Cal\u00e7ados esportivos",
+                    "sportswear": "Roupas esportivas",
+                    "stain_removal": "Remo\u00e7\u00e3o de manchas",
+                    "standard": "Padr\u00e3o",
+                    "steam_care": "Cuidado a vapor",
+                    "suit": "Terno",
+                    "summer_quilt": "Edredom de ver\u00e3o",
+                    "synthetics": "Sint\u00e9ticos",
+                    "t_shirts": "Camisetas",
+                    "timed_drying": "Secagem temporizada",
+                    "towels": "Toalhas",
+                    "twenty_c": "20\u00b0C",
+                    "underwear": "Roupas \u00edntimas",
+                    "warming": "Aquecendo",
+                    "wind_breaker": "Corta-vento",
+                    "wool": "L\u00e3",
+                    "yoga": "Roupa de ioga"
+                }
+            },
+            "rinse_times": {
+                "name": "N\u00famero de enx\u00e1gues",
+                "state": {
+                    "high": "4",
+                    "low": "2",
+                    "max": "5",
+                    "mid": "3",
+                    "min": "1",
+                    "none": "Padr\u00e3o"
+                }
+            },
+            "selected_map": {
+                "name": "Mapa selecionado"
+            },
+            "softener_type": {
+                "name": "Tipo de amaciante",
+                "state": {
+                    "empty": "Vazio",
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio"
+                }
+            },
+            "spin_level": {
+                "name": "N\u00edvel de centrifuga\u00e7\u00e3o",
+                "state": {
+                    "high": "1000 RPM",
+                    "max": "1400 RPM",
+                    "mid": "800 RPM",
+                    "none": "Padr\u00e3o",
+                    "very_high": "1200 RPM",
+                    "very_low": "600 RPM"
+                }
+            },
+            "temperature": {
+                "name": "Temperatura da \u00e1gua",
+                "state": {
+                    "30": "30\u00b0C",
+                    "40": "40\u00b0C",
+                    "60": "60\u00b0C",
+                    "90": "90\u00b0C",
+                    "auto": "Auto",
+                    "cold": "Frio",
+                    "null": "Desconhecido"
+                }
+            },
+            "water_flow": {
+                "name": "Vaz\u00e3o de \u00e1gua",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "M\u00e9dio"
                 }
             }
         },
         "sensor": {
             "a01_error": {
-                "name": "Erro"
+                "name": "Erro",
+                "state": {
+                    "battery_temperature_protection": "Prote\u00e7\u00e3o de temperatura da bateria",
+                    "battery_temperature_protection_e0": "Prote\u00e7\u00e3o de temperatura",
+                    "battery_under_10": "Bateria abaixo de 10%",
+                    "clean_head_entangled": "Cabe\u00e7a de limpeza emaranhada",
+                    "clean_head_too_hot": "Cabe\u00e7ote de limpeza quente demais.",
+                    "clean_tank_empty": "Tanque de limpeza vazio",
+                    "cleaning_head_blocked": "Cabe\u00e7a de limpeza bloqueada",
+                    "dirty_charging_contacts": "Limpar os contatos de carga",
+                    "dirty_tank_full": "Tanque de sujeira cheio",
+                    "fan_protection_e4": "Prote\u00e7\u00e3o do ventilador",
+                    "fan_protection_e5": "Prote\u00e7\u00e3o do ventilador",
+                    "fan_protection_e9": "Prote\u00e7\u00e3o do ventilador",
+                    "low_battery": "Bateria fraca",
+                    "none": "Nenhum",
+                    "power_adapter_error": "Erro do adaptador de energia",
+                    "temperature_protection": "Prote\u00e7\u00e3o de temperatura",
+                    "water_level_sensor_stuck": "Sensor de n\u00edvel de \u00e1gua travado."
+                }
+            },
+            "a01_status": {
+                "name": "Status",
+                "state": {
+                    "charging": "Carregando",
+                    "drying": "Secagem",
+                    "dusting_mode": "Modo de espanar",
+                    "fetch_failed": "Falha na busca",
+                    "fetching": "Buscando",
+                    "mop_washing": "Lavando o esfreg\u00e3o",
+                    "mop_washing_paused": "Lavagem do esfreg\u00e3o pausada",
+                    "ready": "Pronto",
+                    "reserving": "Reservando",
+                    "self_clean_cleaning": "Limpeza de autolimpeza",
+                    "self_clean_deep_cleaning": "Limpeza profunda de autolimpeza",
+                    "self_clean_dehydrating": "Secagem de autolimpeza",
+                    "self_clean_rinsing": "Enx\u00e1gue de autolimpeza",
+                    "unknown": "Desconhecido",
+                    "updating": "Atualizando",
+                    "ventilating": "Ventilando",
+                    "washing": "Lavando"
+                }
+            },
+            "brush_remaining": {
+                "name": "Rolo restante"
+            },
+            "clean_percent": {
+                "name": "Progresso da limpeza"
             },
             "cleaning_area": {
                 "name": "\u00c1rea de limpeza"
             },
+            "cleaning_brush_time_left": {
+                "name": "Tempo restante da escova de manuten\u00e7\u00e3o"
+            },
             "cleaning_time": {
                 "name": "Tempo de limpeza"
+            },
+            "countdown": {
+                "name": "Contagem regressiva"
             },
             "current_room": {
                 "name": "C\u00f4modo atual"
             },
+            "dock_error": {
+                "name": "Erro da base",
+                "state": {
+                    "cleaning_tank_full_or_blocked": "Tanque de limpeza cheio ou bloqueado",
+                    "dirty_tank_latch_open": "Trava do tanque de sujeira aberta",
+                    "duct_blockage": "Bloqueio do duto",
+                    "no_dustbin": "Sem coletor de p\u00f3",
+                    "ok": "Ok",
+                    "waste_water_tank_full": "Tanque de \u00e1gua residual cheio",
+                    "water_empty": "Reservat\u00f3rio de \u00e1gua vazio"
+                }
+            },
+            "filter_life": {
+                "name": "Tempo de uso do filtro"
+            },
             "filter_time_left": {
                 "name": "Tempo restante do filtro"
+            },
+            "last_clean_end": {
+                "name": "Fim da \u00faltima limpeza"
+            },
+            "last_clean_start": {
+                "name": "In\u00edcio da \u00faltima limpeza"
+            },
+            "main_brush_life": {
+                "name": "Tempo de uso da escova principal"
             },
             "main_brush_time_left": {
                 "name": "Tempo restante da escova principal"
             },
+            "mop_drying_remaining_time": {
+                "name": "Tempo restante de secagem do mop"
+            },
+            "mop_life_time_left": {
+                "name": "Tempo de vida restante do mop"
+            },
+            "q7_status": {
+                "name": "Status",
+                "state": {
+                    "charging": "Carregando",
+                    "docking": "Acoplando",
+                    "mop_airdrying": "Secagem ao ar do mop",
+                    "mop_cleaning": "Limpeza com mop",
+                    "moping": "Passando pano",
+                    "paused": "Pausado",
+                    "sleeping": "Dormindo",
+                    "sweep_moping": "Varrer e passar pano",
+                    "sweep_moping_2": "Varrer e passar pano",
+                    "unknown": "Desconhecido",
+                    "updating": "Atualizando",
+                    "waiting_for_orders": "Aguardando comandos",
+                    "working_sleep": "Em repouso durante o funcionamento"
+                }
+            },
+            "sensor_life": {
+                "name": "Tempo de uso do sensor"
+            },
             "sensor_time_left": {
                 "name": "Tempo restante do sensor"
+            },
+            "side_brush_life": {
+                "name": "Tempo de uso da escova lateral"
             },
             "side_brush_time_left": {
                 "name": "Tempo restante da escova lateral"
@@ -95,28 +483,49 @@
             "status": {
                 "name": "Status",
                 "state": {
+                    "air_drying_stopping": "Parando secagem a ar",
+                    "attaching_the_mop": "Encaixando o esfreg\u00e3o",
                     "charger_disconnected": "Carregador desconectado",
                     "charging_complete": "Carregamento completo",
                     "charging_problem": "Problema de carregamento",
                     "cleaning": "Limpando",
+                    "detaching_the_mop": "Removendo o esfreg\u00e3o",
                     "device_offline": "Dispositivo offline",
                     "docking": "Acoplando",
+                    "egg_attack": "Modo Cupido",
                     "emptying_the_bin": "Esvaziando a lixeira",
                     "going_to_target": "Indo para o alvo",
                     "going_to_wash_the_mop": "Indo lavar o mop",
                     "idle": "Ocioso",
+                    "locked": "Bloqueado",
                     "manual_mode": "Modo manual",
+                    "mapping": "Mapeando",
+                    "mopping": "Passando pano",
                     "paused": "Pausado",
+                    "relocating": "Reposicionando",
                     "remote_control_active": "Controle remoto ativo",
-                    "returning_home": "Voltando para base",
+                    "returning_home": "Voltando para a base",
+                    "saving_map": "Salvando mapa",
                     "segment_cleaning": "Limpeza de segmentos",
                     "shutting_down": "Desligando",
+                    "sleeping": "Dormindo",
                     "spot_cleaning": "Limpeza local",
                     "starting": "Iniciando",
+                    "sweep_and_mop": "Varrer e passar pano",
+                    "sweeping": "Varrendo",
+                    "transitioning": "Em transi\u00e7\u00e3o",
+                    "unknown": "Desconhecido",
                     "updating": "Atualizando",
+                    "waiting_to_charge": "Aguardando para carregar",
                     "washing_the_mop": "Lavando o mop",
                     "zoned_cleaning": "Limpeza por zonas"
                 }
+            },
+            "strainer_time_left": {
+                "name": "Tempo restante do filtro"
+            },
+            "times_after_clean": {
+                "name": "Vezes ap\u00f3s a limpeza"
             },
             "total_cleaning_area": {
                 "name": "\u00c1rea total de limpeza"
@@ -130,43 +539,140 @@
             "vacuum_error": {
                 "name": "Erro do aspirador",
                 "state": {
+                    "audio_error": "Erro de \u00e1udio",
                     "battery_error": "Erro de bateria",
+                    "bumper_stuck": "Para-choque preso",
+                    "cannot_cross_carpet": "N\u00e3o \u00e9 poss\u00edvel cruzar o tapete",
+                    "charging_error": "Erro de carregamento",
+                    "check_clean_carouse": "Verifique o carrossel de limpeza",
+                    "clean_carousel_exception": "Erro no carrossel de limpeza",
+                    "clean_carousel_water_full": "Carrossel de limpeza com \u00e1gua cheia",
+                    "clear_brush_exception": "Verifique se o filtro de \u00e1gua foi instalado corretamente",
+                    "clear_brush_exception_2": "Erro do bot\u00e3o de posicionamento",
+                    "clear_water_box_exception": "Tanque de \u00e1gua limpa vazio",
+                    "clear_water_box_hoare": "Verifique o tanque de \u00e1gua limpa",
+                    "cliff_sensor_error": "Erro do sensor de desn\u00edvel",
+                    "collect_dust_error_3": "Limpar a base de autoesvaziamento",
+                    "collect_dust_error_4": "Erro de tens\u00e3o da base de autoesvaziamento",
+                    "compass_error": "Campo magn\u00e9tico forte detectado",
+                    "dirty_water_box_hoare": "Verifique o tanque de \u00e1gua suja",
+                    "dock": "Base n\u00e3o conectada \u00e0 energia",
+                    "dock_locator_error": "Erro do localizador da base",
+                    "drain_water_exception": "Exce\u00e7\u00e3o de drenagem de \u00e1gua",
+                    "fan_error": "Erro do ventilador",
+                    "filter_blocked": "Filtro bloqueado",
+                    "filter_screen_exception": "Limpe o filtro de \u00e1gua da base",
+                    "internal_error": "Erro interno",
                     "invisible_wall_detected": "Parede invis\u00edvel detectada",
+                    "lidar_blocked": "Lidar bloqueado",
                     "light_touch": "Erro do sensor de parede",
                     "low_battery": "Bateria fraca",
-                    "main_brush_jammed": "Escova principal emperrada",
+                    "main_brush_jammed": "Escova principal travada",
+                    "mopping_roller_1": "O rolo de lavagem pode estar preso",
+                    "mopping_roller_error_2": "Rolo de lavagem n\u00e3o abaixado corretamente",
                     "no_dustbin": "Sem coletor de p\u00f3",
                     "nogo_zone_detected": "Zona proibida detectada",
                     "none": "Nenhum",
+                    "optical_flow_sensor_dirt": "Sensor de fluxo \u00f3ptico sujo",
                     "return_to_dock_fail": "Falha no retorno \u00e0 base",
                     "robot_on_carpet": "Rob\u00f4 no tapete",
                     "robot_tilted": "Rob\u00f4 inclinado",
                     "robot_trapped": "Rob\u00f4 preso",
                     "side_brush_error": "Erro de escova lateral",
-                    "side_brush_jammed": "Escova lateral emperrada",
+                    "side_brush_jammed": "Escova lateral travada",
+                    "sink_strainer_hoare": "Reinstale o filtro de \u00e1gua",
+                    "strainer_error": "O filtro est\u00e1 \u00famido ou obstru\u00eddo",
+                    "temperature_protection": "Prote\u00e7\u00e3o de temperatura da unidade",
+                    "up_water_exception": "Exce\u00e7\u00e3o no fornecimento de \u00e1gua",
                     "vertical_bumper_pressed": "Para-choque vertical pressionado",
-                    "vibrarise_jammed": "VibraRise emperrado",
+                    "vibrarise_jammed": "VibraRise travado",
+                    "visual_sensor": "Erro de c\u00e2mera",
                     "wall_sensor_dirty": "Sensor de parede sujo",
-                    "wheels_jammed": "Rodas emperradas",
+                    "water_carriage_drop": "Reservat\u00f3rio de \u00e1gua caiu",
+                    "wheels_jammed": "Rodas travadas",
                     "wheels_suspended": "Rodas suspensas"
                 }
             },
+            "washing_left": {
+                "name": "Lavagem restante"
+            },
             "zeo_error": {
-                "name": "Erro"
+                "name": "Erro",
+                "state": {
+                    "communication_error": "Erro de comunica\u00e7\u00e3o",
+                    "door_lock_error": "Erro de trava da porta",
+                    "drain_error": "Erro de drenagem",
+                    "drying_error": "Erro de secagem: verifique o sensor de temperatura de entrada de ar",
+                    "drying_error_e_12": "Erro de secagem: verifique o sensor de temperatura de sa\u00edda de ar",
+                    "drying_error_e_13": "Erro de secagem E13",
+                    "drying_error_e_14": "Erro de secagem: verifique o sensor de temperatura do condensador de entrada",
+                    "drying_error_e_15": "Erro de secagem: verifique a resist\u00eancia ou o prato girat\u00f3rio",
+                    "drying_error_e_16": "Erro de secagem: verifique o ventilador de secagem",
+                    "drying_error_restart": "Erro de secagem: reinicie a lavadora",
+                    "drying_error_water_flow": "Erro de secagem: verifique o fluxo de \u00e1gua",
+                    "heating_error": "Erro de aquecimento",
+                    "inverter_error": "Erro do inversor",
+                    "none": "Nenhum",
+                    "refill_error": "Erro de reabastecimento",
+                    "spin_error": "Reorganizar as roupas",
+                    "temperature_error": "Erro de temperatura",
+                    "water_level_error": "Erro de n\u00edvel de \u00e1gua"
+                }
             },
             "zeo_state": {
                 "name": "Estado",
                 "state": {
-                    "done": "Conclu\u00eddo"
+                    "aftercare": "P\u00f3s-cuidado",
+                    "cloth_ready": "Roupas prontas",
+                    "cooling": "Resfriamento",
+                    "descaling": "Descalcifica\u00e7\u00e3o",
+                    "done": "Conclu\u00eddo",
+                    "drying": "Secagem",
+                    "in_care": "Em cuidado",
+                    "null": "Desconhecido",
+                    "pre_heat_complete": "Pr\u00e9-aquecimento conclu\u00eddo",
+                    "pre_heating": "Pr\u00e9-aquecimento",
+                    "rinsing": "Enxaguando",
+                    "soaking": "De molho",
+                    "spinning": "Centrifugando",
+                    "standby": "Em espera",
+                    "steam_caring": "Cuidado a vapor",
+                    "under_delay_start": "In\u00edcio adiado",
+                    "updating": "Atualizando",
+                    "waiting_for_aftercare": "Aguardando cuidados posteriores",
+                    "waiting_for_drying": "Aguardando secagem",
+                    "washing": "Lavando",
+                    "weighing": "Pesagem"
                 }
             }
         },
         "switch": {
+            "button_light": {
+                "name": "Luz indicadora"
+            },
             "child_lock": {
-                "name": "Trava para crian\u00e7as"
+                "name": "Trava infantil"
             },
             "dnd_switch": {
                 "name": "N\u00e3o perturbe"
+            },
+            "dust_collection": {
+                "name": "Coleta de p\u00f3"
+            },
+            "dust_emptying": {
+                "name": "Esvaziamento de poeira"
+            },
+            "mop_drying": {
+                "name": "Secagem do mop"
+            },
+            "mop_washing": {
+                "name": "Lavagem do esfreg\u00e3o"
+            },
+            "off_peak_switch": {
+                "name": "Carregamento fora de pico"
+            },
+            "sound_setting": {
+                "name": "Configura\u00e7\u00e3o de som"
             },
             "status_indicator": {
                 "name": "Luz indicadora de status"
@@ -178,6 +684,12 @@
             },
             "dnd_start_time": {
                 "name": "In\u00edcio do N\u00e3o perturbe"
+            },
+            "off_peak_end": {
+                "name": "Fim do hor\u00e1rio fora de pico"
+            },
+            "off_peak_start": {
+                "name": "In\u00edcio do hor\u00e1rio fora de pico"
             }
         },
         "vacuum": {
@@ -188,10 +700,13 @@
                             "balanced": "Equilibrado",
                             "custom": "Personalizado",
                             "gentle": "Suave",
+                            "max": "M\u00e1x.",
                             "max_plus": "M\u00e1ximo plus",
                             "off": "Desligado",
+                            "off_raise_main_brush": "Desligado (escova levantada)",
                             "quiet": "Silencioso",
                             "silent": "Silencioso",
+                            "smart_mode": "SmartPlan",
                             "standard": "Padr\u00e3o",
                             "turbo": "Turbo"
                         }
@@ -201,23 +716,152 @@
         }
     },
     "exceptions": {
+        "button_press_failed": {
+            "message": "Falha ao pressionar o bot\u00e3o"
+        },
+        "command_failed": {
+            "message": "Erro ao chamar {command}"
+        },
+        "home_data_fail": {
+            "message": "Falha ao obter os dados da casa do Roborock"
+        },
+        "invalid_command": {
+            "message": "Comando inv\u00e1lido {command}"
+        },
+        "invalid_credentials": {
+            "message": "Credenciais inv\u00e1lidas."
+        },
+        "invalid_fan_speed": {
+            "message": "Velocidade do ventilador inv\u00e1lida: {fan_speed}"
+        },
+        "invalid_q10_coordinate": {
+            "message": "As coordenadas ({x}, {y}) n\u00e3o s\u00e3o v\u00e1lidas para este aspirador"
+        },
+        "invalid_q10_zone": {
+            "message": "As coordenadas da zona n\u00e3o s\u00e3o v\u00e1lidas para este aspirador"
+        },
         "invalid_user_agreement": {
             "message": "O acordo do usu\u00e1rio deve ser aceito novamente. Abra seu aplicativo Roborock e aceite o acordo."
         },
+        "map_failure": {
+            "message": "Algo deu errado ao criar o mapa"
+        },
+        "map_not_found": {
+            "message": "Mapa n\u00e3o encontrado"
+        },
+        "mqtt_unauthorized": {
+            "message": "Os servidores MQTT da Roborock rejeitaram a conex\u00e3o devido a limita\u00e7\u00e3o de taxa ou credenciais inv\u00e1lidas. Voc\u00ea pode tentar reautenticar ou aguardar e recarregar a integra\u00e7\u00e3o."
+        },
+        "no_coordinators": {
+            "message": "Nenhum dispositivo p\u00f4de ser configurado com sucesso"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "N\u00e3o h\u00e1 nenhum erro da base para resolver"
+        },
         "no_user_agreement": {
             "message": "Voc\u00ea n\u00e3o tem um contrato de usu\u00e1rio v\u00e1lido. Abra seu aplicativo Roborock e aceite o contrato."
+        },
+        "position_not_found": {
+            "message": "Posi\u00e7\u00e3o do rob\u00f4 n\u00e3o encontrada"
+        },
+        "request_fail": {
+            "message": "Falha ao solicitar dados"
+        },
+        "segment_id_parse_error": {
+            "message": "Formato de ID de segmento inv\u00e1lido: {segment_id}"
+        },
+        "select_option_failed": {
+            "message": "Falha ao definir a op\u00e7\u00e3o selecionada"
+        },
+        "update_data_fail": {
+            "message": "Falha ao atualizar os dados"
+        },
+        "update_options_failed": {
+            "message": "Falha ao atualizar as op\u00e7\u00f5es do Roborock"
+        }
+    },
+    "issues": {
+        "cloud_api_used": {
+            "description": "A integra\u00e7\u00e3o Roborock n\u00e3o consegue se conectar diretamente ao {device_name} e est\u00e1 recorrendo \u00e0 API na nuvem. Isso n\u00e3o \u00e9 recomendado, pois pode levar \u00e0 limita\u00e7\u00e3o de taxa. Torne seu aspirador acess\u00edvel na rede local pela sua inst\u00e2ncia do Home Assistant.",
+            "title": "API em nuvem utilizada"
+        },
+        "deprecated_mop_drying": {
+            "description": "O sensor bin\u00e1rio `{entity_id}` ({entity_name}) est\u00e1 obsoleto e foi substitu\u00eddo pelo interruptor **Secagem do mop**, que informa o mesmo estado e tamb\u00e9m pode iniciar e parar a secagem.\n\nAtualize quaisquer dashboards, templates, automa\u00e7\u00f5es ou scripts para usar a nova entidade de interruptor e, em seguida, desabilite `{entity_id}` para que ele seja removido.",
+            "title": "O sensor bin\u00e1rio de secagem do mop da Roborock est\u00e1 obsoleto"
+        },
+        "deprecated_mop_drying_scripts": {
+            "description": "O sensor bin\u00e1rio `{entity_id}` ({entity_name}) est\u00e1 obsoleto e foi substitu\u00eddo pelo interruptor **Secagem do mop**, que informa o mesmo estado e tamb\u00e9m pode iniciar e parar a secagem.\n\nEle ainda \u00e9 usado nas seguintes automa\u00e7\u00f5es ou scripts:\n{items}\n\nAtualize-os para usar a nova entidade de interruptor e, em seguida, desabilite `{entity_id}` para que ele seja removido.",
+            "title": "O sensor bin\u00e1rio de secagem do mop da Roborock est\u00e1 obsoleto"
         }
     },
     "options": {
         "step": {
             "drawables": {
                 "data": {
-                    "path": "Caminho"
-                }
+                    "charger": "Carregador",
+                    "cleaned_area": "\u00c1rea limpa",
+                    "goto_path": "Caminho de ida",
+                    "ignored_obstacles": "Obst\u00e1culos ignorados",
+                    "ignored_obstacles_with_photo": "Obst\u00e1culos ignorados com foto",
+                    "mop_path": "Caminho do mop",
+                    "no_carpet_zones": "Zonas sem carpete",
+                    "no_go_zones": "Zonas proibidas",
+                    "no_mopping_zones": "Zonas sem passar pano",
+                    "obstacles": "Obst\u00e1culos",
+                    "obstacles_with_photo": "Obst\u00e1culos com foto",
+                    "path": "Caminho",
+                    "predicted_path": "Caminho previsto",
+                    "room_names": "Nomes dos c\u00f4modos",
+                    "show_background": "Mostrar plano de fundo",
+                    "show_rooms": "Mostrar c\u00f4modos",
+                    "show_walls": "Mostrar paredes",
+                    "vacuum_position": "Posi\u00e7\u00e3o do aspirador",
+                    "virtual_walls": "Paredes virtuais",
+                    "zones": "Zonas"
+                },
+                "data_description": {
+                    "charger": "Mostrar o carregador no mapa.",
+                    "cleaned_area": "Mostrar a \u00e1rea limpa no mapa.",
+                    "goto_path": "Mostrar o caminho de ida no mapa.",
+                    "ignored_obstacles": "Mostrar obst\u00e1culos ignorados no mapa.",
+                    "ignored_obstacles_with_photo": "Mostrar obst\u00e1culos ignorados com fotos no mapa.",
+                    "mop_path": "Mostrar o caminho do esfreg\u00e3o no mapa.",
+                    "no_carpet_zones": "Mostrar as zonas sem tapete no mapa.",
+                    "no_go_zones": "Mostrar as zonas proibidas no mapa.",
+                    "no_mopping_zones": "Mostrar as zonas sem esfreg\u00e3o no mapa.",
+                    "obstacles": "Mostrar obst\u00e1culos no mapa.",
+                    "obstacles_with_photo": "Mostrar obst\u00e1culos com fotos no mapa.",
+                    "path": "Mostrar o caminho no mapa.",
+                    "predicted_path": "Mostrar o caminho previsto no mapa.",
+                    "room_names": "Mostrar os nomes dos c\u00f4modos no mapa.",
+                    "show_background": "Adiciona um plano de fundo ao mapa.",
+                    "show_rooms": "Mostrar os c\u00f4modos no mapa.",
+                    "show_walls": "Mostrar as paredes no mapa.",
+                    "vacuum_position": "Mostrar a posi\u00e7\u00e3o do aspirador no mapa.",
+                    "virtual_walls": "Mostrar paredes virtuais no mapa.",
+                    "zones": "Mostrar zonas no mapa."
+                },
+                "description": "Especifique quais recursos desenhar no mapa."
+            }
+        }
+    },
+    "selector": {
+        "region": {
+            "options": {
+                "auto": "Auto",
+                "cn": "CN",
+                "custom": "Manual",
+                "eu": "EU",
+                "ru": "RU",
+                "us": "EUA"
             }
         }
     },
     "services": {
+        "get_maps": {
+            "description": "Recupera as informa\u00e7\u00f5es de mapa e c\u00f4modos do seu dispositivo.",
+            "name": "Obter mapas"
+        },
         "get_vacuum_current_position": {
             "description": "Recupera a posi\u00e7\u00e3o atual do aspirador.",
             "name": "Obter posi\u00e7\u00e3o atual"
@@ -230,10 +874,37 @@
                     "name": "Coordenada X"
                 },
                 "y": {
+                    "description": "As coordenadas s\u00e3o relativas \u00e0 doca. x=25500,y=25500 \u00e9 a posi\u00e7\u00e3o da doca.",
                     "name": "Coordenada Y"
                 }
             },
             "name": "Ir para a posi\u00e7\u00e3o"
+        },
+        "set_vacuum_zoned_cleaning": {
+            "description": "Inicia a limpeza da zona especificada.",
+            "fields": {
+                "repeats": {
+                    "description": "O n\u00famero de vezes que a limpeza da zona \u00e9 repetida. '0' significa limpar apenas uma vez.",
+                    "name": "Repeti\u00e7\u00f5es"
+                },
+                "x1": {
+                    "description": "A primeira coordenada x da zona.",
+                    "name": "Coordenada X1"
+                },
+                "x2": {
+                    "description": "A segunda coordenada x da zona.",
+                    "name": "Coordenada X2"
+                },
+                "y1": {
+                    "description": "A primeira coordenada y da zona.",
+                    "name": "Coordenada Y1"
+                },
+                "y2": {
+                    "description": "A segunda coordenada y da zona.",
+                    "name": "Coordenada Y2"
+                }
+            },
+            "name": "Limpar zona"
         }
     }
 }

@@ -1,3 +1,149 @@
+--- roborock/__init__.py
++++ roborock/__init__.py
+@@ -2,7 +2,12 @@
+ 
+ import asyncio
+ from datetime import timedelta
++import importlib
++import importlib.util
++import json
+ import logging
++from pathlib import Path
++import sys
+ 
+ from roborock import (
+     RoborockException,
+@@ -17,12 +22,19 @@
+ from roborock.mqtt.session import MqttSessionUnauthorized
+ 
+ from homeassistant.const import CONF_USERNAME, EVENT_HOMEASSISTANT_STOP
+-from homeassistant.core import Event, HomeAssistant, callback
+-from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
++from homeassistant.core import Event, HomeAssistant, ServiceCall, callback
++from homeassistant.exceptions import (
++    ConfigEntryAuthFailed,
++    ConfigEntryNotReady,
++    HomeAssistantError,
++)
+ from homeassistant.helpers import config_validation as cv, device_registry as dr
++from homeassistant.helpers import issue_registry as ir
+ from homeassistant.helpers.aiohttp_client import async_get_clientsession
+ from homeassistant.helpers.dispatcher import async_dispatcher_send
+ from homeassistant.helpers.typing import ConfigType
++from homeassistant.helpers.service import async_register_admin_service
++from homeassistant.loader import BASE_PRELOAD_PLATFORMS
+ 
+ from .const import (
+     CONF_BASE_URL,
+@@ -65,6 +77,7 @@
+ 
+ async def async_setup_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> None:
+     """Set up roborock from a config entry."""
++    _register_reload_code(hass)
+     await async_cleanup_map_storage(hass, entry.entry_id)
+ 
+     user_data = UserData.from_dict(entry.data[CONF_USER_DATA])
+@@ -148,6 +161,7 @@
+ 
+     _remove_stale_devices(hass, entry, devices)
+ 
++    _clear_marketplace_restart(hass)
+ 
+ def _is_device_disabled(
+     device_registry: dr.DeviceRegistry,
+@@ -301,3 +315,92 @@
+     """Handle removal of an entry."""
+     store = CacheStore(hass, entry.entry_id)
+     await store.async_remove()
++
++
++def _import_code(package: str) -> None:
++    """Import the new code in the import executor, not the event loop.
++
++    After an unload HA still lists "<domain>.<platform>" as loaded, so it
++    would import the new modules in the event loop (and warn about it);
++    once they are in sys.modules its own import is a cache hit.
++    """
++    module = importlib.import_module(package)
++    # The new module's list, plus what HA preloads with a package (diagnostics, ...).
++    for name in (*module.PLATFORMS, *BASE_PRELOAD_PLATFORMS):
++        if importlib.util.find_spec(f"{package}.{name}") is not None:
++            importlib.import_module(f"{package}.{name}")
++
++
++def _forget_code(hass: HomeAssistant, package: str, domain: str) -> None:
++    """Drop a package's modules so the next setup imports them from disk again.
++
++    Home Assistant keeps its own copy of each imported integration module
++    (hass.data["components"], keyed "<domain>" and "<domain>.<platform>") next
++    to sys.modules; both have to go.
++    """
++    for cache, root in (
++        (sys.modules, package),
++        (hass.data.get("components", {}), domain),
++        (hass.data.get("missing_platforms", {}), domain),
++    ):
++        for name in [n for n in cache if n == root or n.startswith(root + ".")]:
++            del cache[name]
++    importlib.invalidate_caches()  # a file added since the last import may not be found
++
++
++_CODE_VERSION = json.loads((Path(__file__).parent / "manifest.json").read_text())["version"]
++
++
++def _clear_marketplace_restart(hass: HomeAssistant) -> None:
++    """Drop Marketplace's "restart to finish the update" repairs for Roborock.
++
++    Marketplace cannot see reload_code, so they would stay until a restart. Called from
++    entry setup, it uses the new code's version even when the old handler did the reload;
++    a repair for any other version still waits.
++    """
++    for (domain, issue_id), issue in list(ir.async_get(hass).issues.items()):
++        if (
++            domain == "marketplace"
++            and issue_id.startswith("restart_required_")
++            and issue.issue_domain == DOMAIN
++            and issue_id.rsplit("/", 1)[-1].removeprefix("v") == _CODE_VERSION
++        ):
++            ir.async_delete_issue(hass, domain, issue_id)
++
++
++def _register_reload_code(hass: HomeAssistant) -> None:
++    """Dev: roborock.reload_code loads the Python files from disk without a restart."""
++
++    async def _reload_code(call: ServiceCall) -> None:
++        # Disabled and ignored entries are never set up, so they are not ours to reload.
++        entries = hass.config_entries.async_entries(
++            DOMAIN, include_ignore=False, include_disabled=False
++        )
++        for entry in entries:
++            if not await hass.config_entries.async_unload(entry.entry_id):
++                raise HomeAssistantError(
++                    f"{DOMAIN} did not unload; restart Home Assistant instead"
++                )
++        _forget_code(hass, __name__, DOMAIN)
++        try:
++            await hass.async_add_import_executor_job(_import_code, __name__)
++            component = sys.modules[__name__]
++            # async_setup registers the services again with the new code
++            await component.async_setup(hass, {})
++        except Exception as err:
++            # This handler stays registered, so the action works again once the code is fixed.
++            raise HomeAssistantError(
++                f"{DOMAIN} is unloaded: the new code did not load ({err}). "
++                f"Fix it and call {DOMAIN}.reload_code again"
++            ) from err
++        failed = [
++            e.title
++            for e in entries
++            if not await hass.config_entries.async_setup(e.entry_id)
++        ]
++        if failed:
++            raise HomeAssistantError(
++                f"{DOMAIN} did not set up again for {failed}; see the log"
++            )
++
++    async_register_admin_service(hass, DOMAIN, "reload_code", _reload_code)
 --- roborock/binary_sensor.py
 +++ roborock/binary_sensor.py
 @@ -258,7 +258,8 @@
@@ -27,7 +173,7 @@
      RoborockZeoProtocol,
  )
  
-@@ -171,6 +173,14 @@
+@@ -170,6 +172,14 @@
          # Keep track of last attempt to refresh maps/rooms to know when to try again.
          self._last_home_update_attempt = dt_util.utcnow()
          self.last_home_update: datetime | None = None
@@ -42,7 +188,7 @@
          # Tracks the last successful update to control when we report failure
          # to the base class. This is reset on successful data update.
          self._last_update_success_time: datetime | None = None
-@@ -216,15 +226,14 @@
+@@ -215,15 +225,14 @@
          # we'll retry later in `update_map` and in the mean time we won't have
          # all map/room information.
          try:
@@ -62,18 +208,17 @@
          else:
              # Force a map refresh on first setup
              self.last_home_update = dt_util.utcnow() - IMAGE_CACHE_INTERVAL
-@@ -243,15 +252,25 @@
+@@ -242,15 +251,25 @@
  
      async def update_map(self) -> None:
          """Update the currently selected map."""
--        try:
--            await self.properties_api.home.discover_home()
 +        async with self.map_lock:
 +            await self._update_map()
 +
 +    async def _update_map(self) -> None:
 +        """Refresh the home while holding the map lock."""
-+        try:
+         try:
+-            await self.properties_api.home.discover_home()
 +            # `refresh` runs home discovery itself until it has completed.
 +            # Calling `discover_home` here as well re-parsed every cached map
 +            # on each update, doubling the time spent blocking the event loop.
@@ -90,7 +235,7 @@
              self.last_home_update = dt_util.utcnow()
  
      async def _verify_api(self) -> None:
-@@ -319,17 +338,33 @@
+@@ -318,17 +337,33 @@
  
          # If the vacuum is currently cleaning and it has been IMAGE_CACHE_INTERVAL
          # since the last map update, you can update the map.
@@ -127,7 +272,7 @@
  
          if self.properties_api.status.in_cleaning:
              if self._device.is_local_connected:
-@@ -376,9 +411,11 @@
+@@ -375,9 +410,11 @@
      def _handle_trait_update(self) -> None:
          """Handle trait updates from push notifications."""
          _LOGGER.debug("Trait updated, updating coordinator data")
@@ -142,7 +287,7 @@
  
      @override
      async def async_shutdown(self) -> None:
-@@ -759,6 +796,24 @@
+@@ -760,6 +797,24 @@
          self._device = device
          self.api = api
          self.device_info = get_device_info(device)
@@ -167,7 +312,7 @@
  
      @override
      async def _async_update_data(self) -> None:
-@@ -768,6 +823,11 @@
+@@ -769,6 +824,11 @@
          push messages are asynchronous and not guaranteed to contain every
          field. Entities subscribe to trait updates and update as values arrive.
          """
@@ -179,19 +324,19 @@
          try:
              await self.api.refresh()
          except RoborockException as ex:
-@@ -776,6 +836,12 @@
-                 translation_domain=DOMAIN,
+@@ -778,6 +838,12 @@
                  translation_key="request_fail",
              ) from ex
-+
+ 
 +        if dt_util.utcnow() - self._last_device_message > MIN_UNAVAILABLE_DURATION:
 +            raise UpdateFailed(
 +                translation_domain=DOMAIN,
 +                translation_key="request_fail",
 +            )
- 
++
      @cached_property
      def duid(self) -> str:
+         """Get the unique id of the device as specified by Roborock."""
 --- roborock/diagnostics.py
 +++ roborock/diagnostics.py
 @@ -38,7 +38,9 @@
@@ -223,7 +368,7 @@
      def _map_content(self) -> MapContent | None:
 --- roborock/select.py
 +++ roborock/select.py
-@@ -458,6 +458,11 @@
+@@ -469,6 +469,11 @@
      @override
      async def async_select_option(self, option: str) -> None:
          """Set the option."""
@@ -237,7 +382,7 @@
                  try:
 --- roborock/sensor.py
 +++ roborock/sensor.py
-@@ -657,6 +657,18 @@
+@@ -658,6 +658,18 @@
          self._home_trait = coordinator.properties_api.home
          self._map_content_trait = coordinator.properties_api.map_content
  
@@ -258,55 +403,31 @@
      def options(self) -> list[str]:
 --- roborock/services.py
 +++ roborock/services.py
-@@ -12,6 +12,7 @@
- SET_VACUUM_ZONED_CLEANING_SERVICE_NAME = "set_vacuum_zoned_cleaning"
- SET_VACUUM_GOTO_POSITION_SERVICE_NAME = "set_vacuum_goto_position"
- GET_VACUUM_CURRENT_POSITION_SERVICE_NAME = "get_vacuum_current_position"
-+GET_VACUUM_MAP_ROOMS_SERVICE_NAME = "get_vacuum_map_rooms"
+@@ -16,6 +16,7 @@
  
+     GET_MAPS = "get_maps"
+     GET_VACUUM_CURRENT_POSITION = "get_vacuum_current_position"
++    GET_VACUUM_MAP_ROOMS = "get_vacuum_map_rooms"
+     SET_VACUUM_GOTO_POSITION = "set_vacuum_goto_position"
+     SET_VACUUM_ZONED_CLEANING = "set_vacuum_zoned_cleaning"
  
- @callback
-@@ -35,6 +36,16 @@
-         entity_domain=VACUUM_DOMAIN,
-         schema=None,
-         func="get_vacuum_current_position",
-+        supports_response=SupportsResponse.ONLY,
-+    )
-+
-+    service.async_register_platform_entity_service(
-+        hass,
-+        DOMAIN,
-+        GET_VACUUM_MAP_ROOMS_SERVICE_NAME,
-+        entity_domain=VACUUM_DOMAIN,
-+        schema=None,
-+        func="get_vacuum_map_rooms",
+@@ -56,6 +57,16 @@
          supports_response=SupportsResponse.ONLY,
      )
  
---- roborock/services.yaml
-+++ roborock/services.yaml
-@@ -64,3 +64,8 @@
-     entity:
-       integration: roborock
-       domain: vacuum
-+get_vacuum_map_rooms:
-+  target:
-+    entity:
-+      integration: roborock
-+      domain: vacuum
---- roborock/strings.json
-+++ roborock/strings.json
-@@ -857,6 +857,10 @@
-       "description": "Retrieves the current position of the vacuum.",
-       "name": "Get current position"
-     },
-+    "get_vacuum_map_rooms": {
-+      "description": "Retrieves the current map's rooms, dock and robot position, in map units.",
-+      "name": "Get map rooms"
-+    },
-     "set_vacuum_goto_position": {
-       "description": "Sends the vacuum to a specific position.",
-       "fields": {
++    service.async_register_platform_entity_service(
++        hass,
++        DOMAIN,
++        RoborockService.GET_VACUUM_MAP_ROOMS,
++        entity_domain=VACUUM_DOMAIN,
++        schema=None,
++        func="get_vacuum_map_rooms",
++        supports_response=SupportsResponse.ONLY,
++    )
++
+     service.async_register_platform_entity_service(
+         hass,
+         DOMAIN,
 --- roborock/vacuum.py
 +++ roborock/vacuum.py
 @@ -365,7 +365,8 @@
@@ -319,12 +440,10 @@
          except RoborockException as err:
              _LOGGER.debug("Failed to refresh map content: %s", err)
              raise HomeAssistantError(
-@@ -385,6 +386,62 @@
-         return {
-             "x": robot_position.x,
+@@ -387,6 +388,62 @@
              "y": robot_position.y,
-+        }
-+
+         }
+ 
 +    async def get_vacuum_map_rooms(self) -> ServiceResponse:
 +        """Get the current map's rooms, dock and robot position, in map units.
 +
@@ -379,9 +498,11 @@
 +                }
 +                for number, room in sorted((map_data.rooms or {}).items())
 +            ],
-         }
++        }
++
  
- 
+ class RoborockQ7Vacuum(RoborockCoordinatedEntityB01Q7, StateVacuumEntity):
+     """General Representation of a Roborock vacuum."""
 @@ -670,6 +727,10 @@
          """Get the current position of the vacuum from the map."""
          raise ServiceNotSupported(DOMAIN, "get_vacuum_current_position", self.entity_id)
@@ -404,3 +525,45 @@
      async def async_set_vacuum_goto_position(self, x: int, y: int) -> None:
          """Move the Q10 to a position using the library goto operation."""
          try:
+--- roborock/services.yaml
++++ roborock/services.yaml
+@@ -64,3 +64,10 @@
+     entity:
+       integration: roborock
+       domain: vacuum
++get_vacuum_map_rooms:
++  target:
++    entity:
++      integration: roborock
++      domain: vacuum
++
++reload_code:
+--- roborock/icons.json
++++ roborock/icons.json
+@@ -181,6 +181,9 @@
+     "get_vacuum_current_position": {
+       "service": "mdi:map-marker"
+     },
++    "reload_code": {
++      "service": "mdi:code-braces"
++    },
+     "set_vacuum_goto_position": {
+       "service": "mdi:map-marker"
+     },
+--- roborock/strings.json
++++ roborock/strings.json
+@@ -873,6 +873,14 @@
+       "description": "Retrieves the current position of the vacuum.",
+       "name": "Get current position"
+     },
++    "get_vacuum_map_rooms": {
++      "description": "Retrieves the current map's rooms, dock and robot position, in map units.",
++      "name": "Get map rooms"
++    },
++    "reload_code": {
++      "description": "For development. Unloads Roborock, imports its Python files from disk again and sets it up, so a code change takes effect without restarting Home Assistant. Config flow and manifest changes still need a restart.",
++      "name": "Reload code"
++    },
+     "set_vacuum_goto_position": {
+       "description": "Sends the vacuum to a specific position.",
+       "fields": {

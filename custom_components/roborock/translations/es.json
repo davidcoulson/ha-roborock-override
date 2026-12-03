@@ -97,7 +97,7 @@
                 "name": "Vaciar el dep\u00f3sito de suciedad"
             },
             "pause": {
-                "name": "Pausa"
+                "name": "Pausar"
             },
             "reset_air_filter_consumable": {
                 "name": "Restablecer consumible del filtro de aire"
@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "Restablecer consumible del cepillo lateral"
             },
+            "resolve_dock_error": {
+                "name": "Resolver error de la base de carga"
+            },
             "shutdown": {
                 "name": "Apagar"
             },
@@ -135,6 +138,12 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Ciclos de limpieza",
+                "state": {
+                    "one": "1x"
+                }
+            },
             "cleaning_mode": {
                 "name": "Modo de limpieza",
                 "state": {
@@ -347,7 +356,7 @@
                 "state": {
                     "battery_temperature_protection": "Protecci\u00f3n de temperatura de la bater\u00eda",
                     "battery_temperature_protection_e0": "Protecci\u00f3n de temperatura",
-                    "battery_under_10": "Bater\u00eda por debajo del 10%",
+                    "battery_under_10": "Bater\u00eda por debajo del 10 %",
                     "clean_head_entangled": "Cabezal de limpieza enredado",
                     "clean_head_too_hot": "Cabezal de limpieza demasiado caliente.",
                     "clean_tank_empty": "Tanque de limpieza vac\u00edo",
@@ -743,11 +752,17 @@
         "map_failure": {
             "message": "Algo sali\u00f3 mal al crear el mapa"
         },
+        "map_not_found": {
+            "message": "Mapa no encontrado"
+        },
         "mqtt_unauthorized": {
             "message": "Los servidores MQTT de Roborock rechazaron la conexi\u00f3n debido a una limitaci\u00f3n de intentos de conexi\u00f3n o credenciales no v\u00e1lidas. Puedes intentar volver a autenticarte de nuevo o esperar y recargar la integraci\u00f3n."
         },
         "no_coordinators": {
             "message": "No se pudo configurar correctamente ning\u00fan dispositivo"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "No hay ning\u00fan error de la base de carga que resolver"
         },
         "no_user_agreement": {
             "message": "No tienes un acuerdo de usuario v\u00e1lido. Abre la aplicaci\u00f3n Roborock y acepta el acuerdo."
