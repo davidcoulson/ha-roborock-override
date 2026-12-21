@@ -25,6 +25,6 @@
     "python-roborock==7.26.1",
     "vacuum-map-parser-roborock==0.1.5"
   ],
-  "version": "2026.12.0.1",
+  "version": "2026.12.3.1",
   "issue_tracker": "https://github.com/davidcoulson/core/tree/roborock-map-refresh-2026.9.3"
 }

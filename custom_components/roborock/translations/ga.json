@@ -136,11 +136,7 @@
         },
         "select": {
             "cleaning_cycles": {
-                "name": "Timthriallta glantach\u00e1in",
-                "state": {
-                    "one": "1x",
-                    "two": ""
-                }
+                "name": "Timthriallta glantach\u00e1in"
             },
             "cleaning_mode": {
                 "name": "M\u00f3d glantach\u00e1in",

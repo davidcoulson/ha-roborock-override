@@ -316,7 +316,7 @@
                 }
             },
             "spin_level": {
-                "name": "\u30b9\u30d4\u30f3\u30ec\u30d9\u30eb",
+                "name": "\u30e2\u30c3\u30d7\u56de\u8ee2\u901f\u5ea6",
                 "state": {
                     "high": "1000\u56de\u8ee2/\u5206",
                     "max": "1400\u56de\u8ee2/\u5206",
@@ -635,7 +635,7 @@
                     "pre_heating": "\u4e88\u71b1\u4e2d",
                     "rinsing": "\u3059\u3059\u304e",
                     "soaking": "\u3064\u3051\u304a\u304d",
-                    "spinning": "\u7d21\u7e3e",
+                    "spinning": "\u8131\u6c34",
                     "standby": "\u30b9\u30bf\u30f3\u30d0\u30a4",
                     "steam_caring": "\u30b9\u30c1\u30fc\u30e0\u30b1\u30a2",
                     "under_delay_start": "\u9045\u5ef6\u30b9\u30bf\u30fc\u30c8",
@@ -723,7 +723,7 @@
             "message": "\u30dc\u30bf\u30f3\u3092\u62bc\u3059\u306e\u306b\u5931\u6557\u3057\u307e\u3057\u305f"
         },
         "command_failed": {
-            "message": "{command}\u306e\u547c\u3073\u51fa\u3057\u4e2d\u306b\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f"
+            "message": "{command} \u306e\u547c\u3073\u51fa\u3057\u4e2d\u306b\u30a8\u30e9\u30fc\u304c\u767a\u751f\u3057\u307e\u3057\u305f"
         },
         "home_data_fail": {
             "message": "Roborock \u30db\u30fc\u30e0 \u30c7\u30fc\u30bf\u306e\u53d6\u5f97\u306b\u5931\u6557\u3057\u307e\u3057\u305f"

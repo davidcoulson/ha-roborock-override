@@ -192,7 +192,7 @@
             "mode": {
                 "name": "Modo de funcionamento",
                 "state": {
-                    "drain": "Vaciado",
+                    "drain": "Baleirado",
                     "dry": "Deshumidificar",
                     "heavy": "Forte",
                     "pre_wash": "Prelavado",
@@ -605,7 +605,7 @@
                 "state": {
                     "communication_error": "Erro de comunicaci\u00f3n",
                     "door_lock_error": "Erro do bloqueo da porta",
-                    "drain_error": "Erro de vaciado",
+                    "drain_error": "Erro de baleirado",
                     "drying_error": "Erro de secado: comproba o sensor de temperatura da entrada de aire",
                     "drying_error_e_12": "Erro de secado: comproba o sensor de temperatura da sa\u00edda de aire",
                     "drying_error_e_13": "Erro de secado E13",

@@ -352,7 +352,7 @@
 +
 +from .conftest import FakeDevice
 +
-+from tests.common import MockConfigEntry
++from pytest_homeassistant.common import MockConfigEntry
 +
 +
 +@pytest.mark.parametrize(
@@ -388,7 +388,7 @@
 +)
 +from homeassistant.core import HomeAssistant
 +
-+from tests.common import MockConfigEntry
++from pytest_homeassistant.common import MockConfigEntry
 +
 +
 +async def test_embedded_identifiers_are_redacted(
@@ -426,7 +426,7 @@
 +
 +from .conftest import FakeDevice
 +
-+from tests.common import MockConfigEntry
++from pytest_homeassistant.common import MockConfigEntry
 +
 +
 +@pytest.mark.parametrize("platforms", [[Platform.VACUUM]])
@@ -562,7 +562,7 @@
 +
 +from .conftest import FakeDevice
 +
-+from tests.common import MockConfigEntry, async_fire_time_changed
++from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 +
 +
 +@pytest.fixture
@@ -682,7 +682,7 @@
 +
 +from .conftest import FakeDevice
 +
-+from tests.common import MockConfigEntry, async_fire_time_changed
++from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 +
 +
 +@pytest.mark.parametrize("platforms", [[Platform.VACUUM]])
