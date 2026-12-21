@@ -92,7 +92,9 @@
                     "low": "Baxua",
                     "max": "Max",
                     "medium": "Ertaina",
-                    "min": "Min"
+                    "min": "Min",
+                    "moderate": "Moderatua",
+                    "off": "Itzalita"
                 }
             },
             "mop_mode": {
@@ -133,7 +135,8 @@
             },
             "temperature": {
                 "state": {
-                    "auto": "Automatikoa"
+                    "auto": "Automatikoa",
+                    "null": "Ezezaguna"
                 }
             },
             "water_flow": {
@@ -146,6 +149,7 @@
         },
         "sensor": {
             "a01_error": {
+                "name": "Errorea",
                 "state": {
                     "battery_under_10": "Bateria %10 azpitik",
                     "none": "Bat ere ez"
@@ -155,14 +159,16 @@
                 "name": "Egoera",
                 "state": {
                     "charging": "Kargatzen",
-                    "ready": "Prest"
+                    "ready": "Prest",
+                    "unknown": "Ezezaguna"
                 }
             },
             "q7_status": {
                 "name": "Egoera",
                 "state": {
                     "charging": "Kargatzen",
-                    "paused": "Pausatuta"
+                    "paused": "Pausatuta",
+                    "unknown": "Ezezaguna"
                 }
             },
             "status": {
@@ -173,7 +179,8 @@
                     "idle": "Inaktiboa",
                     "locked": "Itxita",
                     "paused": "Pausatuta",
-                    "starting": "Hasten"
+                    "starting": "Hasten",
+                    "unknown": "Ezezaguna"
                 }
             },
             "vacuum_error": {
@@ -191,7 +198,8 @@
             "zeo_state": {
                 "name": "Egoera",
                 "state": {
-                    "done": "Eginda"
+                    "done": "Eginda",
+                    "null": "Ezezaguna"
                 }
             }
         },
@@ -209,7 +217,8 @@
                             "balanced": "Orekatua",
                             "custom": "Pertsonalizatua",
                             "max": "Max",
-                            "medium": "Ertaina"
+                            "medium": "Ertaina",
+                            "off": "Itzalita"
                         }
                     }
                 }
@@ -230,7 +239,8 @@
         "step": {
             "drawables": {
                 "data": {
-                    "path": "Bidea"
+                    "path": "Bidea",
+                    "zones": "Tokiak"
                 }
             }
         }

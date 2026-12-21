@@ -135,6 +135,12 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Ciclos de limpeza",
+                "state": {
+                    "one": "1x"
+                }
+            },
             "cleaning_mode": {
                 "name": "Modo de limpeza",
                 "state": {
@@ -731,11 +737,20 @@
         "invalid_fan_speed": {
             "message": "Velocidade inv\u00e1lida da ventoinha: {fan_speed}"
         },
+        "invalid_q10_coordinate": {
+            "message": "As coordenadas ({x}, {y}) n\u00e3o s\u00e3o v\u00e1lidas para este v\u00e1cuo"
+        },
+        "invalid_q10_zone": {
+            "message": "As coordenadas da zona n\u00e3o s\u00e3o v\u00e1lidas para este v\u00e1cuo"
+        },
         "invalid_user_agreement": {
             "message": "O acordo de utilizador deve ser aceite novamente. Abra a sua aplica\u00e7\u00e3o Roborock e aceite o acordo."
         },
         "map_failure": {
             "message": "Alguma coisa correu mal ao criar o mapa"
+        },
+        "map_not_found": {
+            "message": "Mapa n\u00e3o encontrado"
         },
         "mqtt_unauthorized": {
             "message": "Os servidores MQTT do Roborock rejeitaram a liga\u00e7\u00e3o devido \u00e0 limita\u00e7\u00e3o da taxa ou a credenciais inv\u00e1lidas. Pode tentar reautenticar ou esperar e recarregar a integra\u00e7\u00e3o."

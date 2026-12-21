@@ -12,7 +12,7 @@
             "invalid_url_format": "URL adresa mus\u00ed za\u010d\u00ednat http:// nebo https:// a mus\u00ed obsahovat platn\u00e9ho hostitele.",
             "too_frequent_code_requests": "Pokusili jste se po\u017e\u00e1dat o p\u0159\u00edli\u0161 mnoho k\u00f3d\u016f. Zkuste to znovu pozd\u011bji.",
             "unknown": "Neo\u010dek\u00e1van\u00e1 chyba",
-            "unknown_roborock": "Do\u0161lo k nezn\u00e1m\u00e9 v\u00fdjimce Roborock, zkontrolujte logy.",
+            "unknown_roborock": "Do\u0161lo k nezn\u00e1m\u00e9 v\u00fdjimce Roborock, zkontrolujte protokoly.",
             "unknown_url": "Do\u0161lo k probl\u00e9mu s ur\u010den\u00edm spr\u00e1vn\u00e9 URL va\u0161eho \u00fa\u010dtu Roborock, zkontrolujte protokoly."
         },
         "step": {
@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "Resetovat bo\u010dn\u00ed kart\u00e1\u010d"
             },
+            "resolve_dock_error": {
+                "name": "Vy\u0159e\u0161it chybu doku"
+            },
             "shutdown": {
                 "name": "Vypnout"
             },
@@ -135,6 +138,12 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Cykly \u00faklidu",
+                "state": {
+                    "one": "1x"
+                }
+            },
             "cleaning_mode": {
                 "name": "Re\u017eim \u00faklidu",
                 "state": {
@@ -237,7 +246,7 @@
                     "bedding": "L\u016f\u017ekoviny",
                     "boiling_wash": "Vrouc\u00ed pran\u00ed",
                     "bra": "Podprsenka",
-                    "cotton_linen": "Bavlna/Len",
+                    "cotton_linen": "Bavlna/Pr\u00e1dlo",
                     "custom": "Vlastn\u00ed",
                     "deep_self_clean": "Hloubkov\u00e9 samo\u010di\u0161t\u011bn\u00ed",
                     "descaling": "Odv\u00e1p\u0148ov\u00e1n\u00ed",
@@ -743,11 +752,17 @@
         "map_failure": {
             "message": "P\u0159i vytv\u00e1\u0159en\u00ed mapy se n\u011bco pokazilo"
         },
+        "map_not_found": {
+            "message": "Mapa nebyla nalezena"
+        },
         "mqtt_unauthorized": {
             "message": "Servery Roborock MQTT odm\u00edtly p\u0159ipojen\u00ed z d\u016fvodu omezen\u00ed rychlosti nebo neplatn\u00fdch p\u0159ihla\u0161ovac\u00edch \u00fadaj\u016f. M\u016f\u017eete se bu\u010f pokusit o op\u011btovn\u00e9 ov\u011b\u0159en\u00ed, nebo po\u010dkat a znovu na\u010d\u00edst integraci."
         },
         "no_coordinators": {
             "message": "\u017d\u00e1dn\u00e9 za\u0159\u00edzen\u00ed nebylo mo\u017en\u00e9 \u00fasp\u011b\u0161n\u011b nastavit"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "Nen\u00ed t\u0159eba \u0159e\u0161it \u017e\u00e1dnou chybu doku"
         },
         "no_user_agreement": {
             "message": "Nem\u00e1te platnou u\u017eivatelskou smlouvu. Otev\u0159ete aplikaci Roborock a p\u0159ijm\u011bte smlouvu."

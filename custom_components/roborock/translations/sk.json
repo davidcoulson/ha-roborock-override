@@ -9,11 +9,11 @@
             "invalid_email": "K zadan\u00e9mu e-mailu nie je priraden\u00fd \u017eiadny \u00fa\u010det, sk\u00faste to znova.",
             "invalid_email_format": "Vyskytol sa probl\u00e9m s form\u00e1tovan\u00edm v\u00e1\u0161ho e-mailu \u2013 sk\u00faste to znova.",
             "invalid_email_or_region": "K zadan\u00e9mu e-mailu nie je priraden\u00e9 \u017eiadne konto alebo vo vybranej oblasti nie je \u017eiadne konto.",
-            "invalid_url_format": "URL adresa mus\u00ed za\u010d\u00edna\u0165 re\u0165azcom http:// alebo https:// a obsahova\u0165 platn\u00e9ho hostite\u013ea.",
+            "invalid_url_format": "URL mus\u00ed za\u010d\u00edna\u0165 re\u0165azcom http:// alebo https:// a obsahova\u0165 platn\u00e9ho hostite\u013ea.",
             "too_frequent_code_requests": "Pok\u00fasili ste sa po\u017eiada\u0165 o pr\u00edli\u0161 ve\u013ea k\u00f3dov. Sk\u00faste to nesk\u00f4r.",
             "unknown": "Neo\u010dak\u00e1van\u00e1 chyba",
             "unknown_roborock": "Vyskytla sa nezn\u00e1ma v\u00fdnimka Roborock - skontrolujte, pros\u00edm denn\u00edky.",
-            "unknown_url": "Vyskytol sa probl\u00e9m s ur\u010den\u00edm spr\u00e1vnej adresy URL v\u00e1\u0161ho \u00fa\u010dtu Roborock - skontrolujte, pros\u00edm denn\u00edky."
+            "unknown_url": "Vyskytol sa probl\u00e9m s ur\u010den\u00edm spr\u00e1vnej URL v\u00e1\u0161ho \u00fa\u010dtu Roborock - skontrolujte, pros\u00edm denn\u00edky."
         },
         "step": {
             "code": {
@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "Resetujte bo\u010dn\u00fa kefu"
             },
+            "resolve_dock_error": {
+                "name": "Vyrie\u0161i\u0165 chybu doku"
+            },
             "shutdown": {
                 "name": "Vypn\u00fa\u0165"
             },
@@ -135,6 +138,12 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "\u010cistiace cykly",
+                "state": {
+                    "one": "1x"
+                }
+            },
             "cleaning_mode": {
                 "name": "Re\u017eim \u010distenia",
                 "state": {
@@ -743,11 +752,17 @@
         "map_failure": {
             "message": "Pri vytv\u00e1ran\u00ed mapy sa nie\u010do pokazilo"
         },
+        "map_not_found": {
+            "message": "Mapa sa nena\u0161la"
+        },
         "mqtt_unauthorized": {
             "message": "Servery Roborock MQTT odmietli pripojenie z d\u00f4vodu obmedzenia r\u00fdchlosti alebo neplatn\u00fdch poveren\u00ed. M\u00f4\u017eete sa pok\u00fasi\u0165 o op\u00e4tovn\u00e9 overenie alebo po\u010dka\u0165 a znovu na\u010d\u00edta\u0165 integr\u00e1ciu."
         },
         "no_coordinators": {
             "message": "\u017diadne zariadenie sa nepodarilo \u00faspe\u0161ne nastavi\u0165"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "Nie je potrebn\u00e9 vyrie\u0161i\u0165 chybu doku"
         },
         "no_user_agreement": {
             "message": "Nem\u00e1te platn\u00fa pou\u017e\u00edvate\u013esk\u00fa zmluvu. Otvorte aplik\u00e1ciu Roborock a prijmite dohodu."

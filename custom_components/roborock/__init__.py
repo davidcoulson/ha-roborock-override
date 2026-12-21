@@ -75,7 +75,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> None:
     """Set up roborock from a config entry."""
     _register_reload_code(hass)
     await async_cleanup_map_storage(hass, entry.entry_id)
@@ -162,8 +162,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> 
     _remove_stale_devices(hass, entry, devices)
 
     _clear_marketplace_restart(hass)
-    return True
-
 
 def _is_device_disabled(
     device_registry: dr.DeviceRegistry,
@@ -203,7 +201,7 @@ def _remove_stale_devices(
         device_registry.async_remove_device(device.id)
 
 
-async def async_migrate_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> bool:
+async def async_migrate_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> None:
     """Migrate old configuration entries to the new format."""
     _LOGGER.debug(
         "Migrating configuration from version %s.%s",
@@ -222,8 +220,6 @@ async def async_migrate_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -
             minor_version=2,
         )
 
-    return True
-
 
 async def async_setup_device(
     hass: HomeAssistant,
@@ -235,9 +231,9 @@ async def async_setup_device(
     if device.duid in entry.runtime_data:
         return
     device_registry = dr.async_get(hass)
-    device_registry.async_get_or_create(
+    device_registry.async_get_or_create_from_info(
         config_entry_id=entry.entry_id,
-        **get_device_info(device),
+        device_info=get_device_info(device),
     )
     if _is_device_disabled(device_registry, entry, device):
         _LOGGER.debug("Device %s is disabled, skipping setup", device.duid)
@@ -310,9 +306,9 @@ async def async_setup_device(
     )
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> None:
     """Handle removal of an entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: RoborockConfigEntry) -> None:

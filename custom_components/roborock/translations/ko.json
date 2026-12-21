@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "\uc0ac\uc774\ub4dc \ube0c\ub7ec\uc2dc \uc18c\ubaa8\ud488 \uc7ac\uc124\uc815"
             },
+            "resolve_dock_error": {
+                "name": "\ub3c5 \uc624\ub958 \ud574\uacb0"
+            },
             "shutdown": {
                 "name": "\uc885\ub8cc"
             },
@@ -135,6 +138,9 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "\uccad\uc18c \ud69f\uc218"
+            },
             "cleaning_mode": {
                 "name": "\uccad\uc18c \ubaa8\ub4dc",
                 "state": {
@@ -743,11 +749,17 @@
         "map_failure": {
             "message": "\uc9c0\ub3c4\ub97c \ub9cc\ub4dc\ub294 \uacfc\uc815\uc5d0\uc11c \uc624\ub958\uac00 \ubc1c\uc0dd\ud588\uc2b5\ub2c8\ub2e4."
         },
+        "map_not_found": {
+            "message": "\uc9c0\ub3c4\ub97c \ucc3e\uc744 \uc218 \uc5c6\uc74c"
+        },
         "mqtt_unauthorized": {
             "message": "Roborock MQTT \uc11c\ubc84\uc5d0\uc11c \uc18d\ub3c4 \uc81c\ud55c \ub610\ub294 \uc798\ubabb\ub41c \uc790\uaca9 \uc99d\uba85\uc73c\ub85c \uc778\ud574 \uc5f0\uacb0\uc774 \uac70\ubd80\ub418\uc5c8\uc2b5\ub2c8\ub2e4. \ub2e4\uc2dc \uc778\uc99d\uc744 \uc2dc\ub3c4\ud558\uac70\ub098 \uc7a0\uc2dc \uae30\ub2e4\ub9b0 \ud6c4 \ud1b5\ud569 \uad6c\uc131 \uc694\uc18c\ub97c \ub2e4\uc2dc \ub85c\ub4dc\ud558\uc138\uc694."
         },
         "no_coordinators": {
             "message": "\uc5b4\ub5a4 \uae30\uae30\ub3c4 \uc131\uacf5\uc801\uc73c\ub85c \uc124\uc815\ub418\uc9c0 \ubabb\ud588\uc2b5\ub2c8\ub2e4."
+        },
+        "no_dock_error_to_resolve": {
+            "message": "\ud574\uacb0\ud560 \ub3c5 \uc624\ub958\uac00 \uc5c6\uc2b5\ub2c8\ub2e4"
         },
         "no_user_agreement": {
             "message": "\uc720\ud6a8\ud55c \uc0ac\uc6a9\uc790 \uacc4\uc57d\uc774 \uc5c6\uc2b5\ub2c8\ub2e4. Roborock \uc571\uc744 \uc5f4\uace0 \uacc4\uc57d\uc5d0 \ub3d9\uc758\ud558\uc138\uc694."

@@ -117,6 +117,9 @@
             "reset_side_brush_consumable": {
                 "name": "I\u0161 naujo nustatykite eksploatacines \u0161oninio \u0161epet\u0117lio med\u017eiagas"
             },
+            "resolve_dock_error": {
+                "name": "I\u0161taisykite doko klaid\u0105"
+            },
             "shutdown": {
                 "name": "I\u0161jungti"
             },
@@ -135,6 +138,9 @@
             }
         },
         "select": {
+            "cleaning_cycles": {
+                "name": "Valymo ciklai"
+            },
             "cleaning_mode": {
                 "name": "Valymo re\u017eimas",
                 "state": {
@@ -743,11 +749,17 @@
         "map_failure": {
             "message": "Kuriant \u017eem\u0117lap\u012f \u012fvyko klaida"
         },
+        "map_not_found": {
+            "message": "\u017dem\u0117lapis nerastas"
+        },
         "mqtt_unauthorized": {
             "message": "Roborock MQTT serveriai atmet\u0117 ry\u0161\u012f d\u0117l grei\u010dio apribojimo arba negaliojan\u010di\u0173 prisijungimo duomen\u0173. Galite pabandyti i\u0161 naujo autentifikuotis arba palaukti ir i\u0161 naujo \u012fkelti integracij\u0105."
         },
         "no_coordinators": {
             "message": "Joki\u0173 prietais\u0173 nepavyko s\u0117kmingai nustatyti"
+        },
+        "no_dock_error_to_resolve": {
+            "message": "N\u0117ra jokios doko klaidos, kuri\u0105 reik\u0117t\u0173 i\u0161spr\u0119sti"
         },
         "no_user_agreement": {
             "message": "J\u016bs neturite galiojan\u010dios vartotojo sutarties. Atidarykite Roborock program\u0105 ir sutikite su sutartimi."
